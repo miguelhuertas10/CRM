@@ -1,0 +1,74 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start"><!-- Botón para abrir el menú lateral -->
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Usuario</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+  <form [formGroup]="crear">
+    <ion-item>
+      <ion-input label="Documento" labelPlacement="floating"  formControlName="documento"></ion-input>    
+    </ion-item>
+    <ion-item>
+      <ion-input label="Codigo" labelPlacement="floating"  formControlName="codigo"></ion-input>    
+    </ion-item>
+    <ion-item>
+      <ion-input label="User name" labelPlacement="floating"  formControlName="username"></ion-input>    
+    </ion-item>
+    <ion-item>
+      <ion-input label="Email" labelPlacement="floating"  formControlName="email"></ion-input>    
+    </ion-item>
+    <ion-item>
+      <ion-input label="Nombres" labelPlacement="floating"  formControlName="nombres"></ion-input>    
+    </ion-item>
+    <ion-item>
+      <ion-input label="Apellidos" labelPlacement="floating"  formControlName="apellidos"></ion-input>    
+    </ion-item>
+    <ion-item>
+      <ion-input label="Password" type="password" labelPlacement="floating"  formControlName="password"></ion-input>    
+    </ion-item>
+    <ion-item>
+      <ion-label>Perfil</ion-label>
+      <ion-list>
+        <ion-item>
+          <ion-select expand="block" interface="popover" placeholder="Seleccione un perfil" formControlName="perfil">
+            <ion-select-option *ngFor="let dato of perfiles" value="{{dato.id}}">{{dato.perfil}}</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-list>
+    </ion-item>
+    <ion-item>
+      <ion-label>Campana</ion-label>
+      <ion-list>
+        <ion-item>
+          <ion-select expand="block" interface="popover" placeholder="Seleccione la campaña" formControlName="campana">
+            <ion-select-option *ngFor="let dato of campanas" value="{{dato.id}}">{{dato.campana}}</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-list>
+    </ion-item>
+    <ion-item>
+      <ion-label>Sede</ion-label>
+      <ion-list>
+        <ion-item>
+          <ion-select expand="block" interface="popover" placeholder="Seleccione la sede" formControlName="sede">
+            <ion-select-option *ngFor="let dato of sedes" value="{{dato.id}}">{{dato.sede}}</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-list>
+    </ion-item>
+    <ion-button id="present-alert" expand="block" (click)="crearDato()">enviar</ion-button>
+  </form>
+  <ion-alert
+  trigger="present-alert"
+  header="Dato creado con exito"
+  [buttons]="alertButtons"
+  (didDismiss)="setResult($event)"
+></ion-alert>
+</ion-content>

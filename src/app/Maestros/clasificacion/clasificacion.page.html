@@ -1,0 +1,23 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>clasificacion</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+  <form [formGroup]="crear">
+    <ion-item>
+      <ion-input label="Clasificacion" labelPlacement="floating"  formControlName="clasificacion"></ion-input>    
+    </ion-item>
+    <ion-button id="present-alert" expand="block" (click)="crearDato()">enviar</ion-button>
+  </form>
+  <ion-alert
+  trigger="present-alert"
+  header="Dato creado con exito"
+  [buttons]="alertButtons"
+  (didDismiss)="setResult($event)"
+></ion-alert>
+</ion-content>

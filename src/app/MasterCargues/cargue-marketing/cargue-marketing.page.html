@@ -1,0 +1,23 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Cargar gestiones</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <br>
+  <ion-item>
+    <ion-input type="file" accept="application/csv" (change)="capturarFile($event)"></ion-input>
+  </ion-item>
+  <ion-button expand="block" (click)="enviar()">Cargar</ion-button>
+
+  <br><br>
+  <table align="center" id="season-tble">
+    <tr *ngFor="let dato of resultado">
+      <td>{{dato}}</td>
+    </tr>
+  </table>
+</ion-content>

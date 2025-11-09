@@ -1,0 +1,51 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Validar placa</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <form [formGroup]="consulta">
+    <ion-item>
+      <ion-label position="floating">Placa</ion-label>
+      <ion-input type="text" formControlName="placa"></ion-input>
+    </ion-item>
+  </form>
+
+  <ion-button expand="block" (click)="consultar()">Consultar</ion-button>
+
+<!-- <ion-item color="primary">
+  <ion-title>Vehiculo</ion-title>
+  </ion-item> -->
+  <br>
+  <ion-grid *ngIf="vehiculos[0]!=null">
+    <ion-row>
+      <ion-col size="8" size-sm="4" >Placa: {{ vehiculos[0].placa }}</ion-col>
+      <ion-col size="8" size-sm="4">Campaña: {{ vehiculos[0].campana }}</ion-col>
+      <ion-col size="8" size-sm="4">Origen: {{ vehiculos[0].origen }}</ion-col>
+      <ion-col size="8" size-sm="4">asesor: {{ vehiculos[0].asesor }}</ion-col>
+      <ion-col size="8" size-sm="4">Marca: {{ vehiculos[0].marca }}</ion-col>
+      <ion-col size="8" size-sm="4">Clase: {{ vehiculos[0].clase }}</ion-col>
+      <ion-col size="8" size-sm="4">Cilindraje: {{ vehiculos[0].cilindraje }}</ion-col>
+      <ion-col size="8" size-sm="4">Linea: {{ vehiculos[0].linea }}</ion-col>
+      <ion-col size="8" size-sm="4">Color: {{ vehiculos[0].color }}</ion-col>
+      <ion-col size="8" size-sm="4">Modelo: {{ vehiculos[0].modelo }}</ion-col>
+      <ion-col size="8" size-sm="4">Vencimiento: {{ vehiculos[0].fecha_vrtm }}</ion-col>
+      <ion-col size="8" size-sm="4">Ultima revision: {{ vehiculos[0].fecha_revi }}</ion-col>
+      <ion-col size="8" size-sm="4">Matricula: {{ vehiculos[0].fecha_matr }}</ion-col>
+      <ion-col size="8" size-sm="4">Servicio: {{ vehiculos[0].tipo_servicio }}</ion-col>
+      <ion-col size="8" size-sm="4">Vehiculo: {{ vehiculos[0].tipo_vehiculo }}</ion-col>
+      <ion-col size="8" size-sm="4">Acompañamiento: {{ vehiculos[0].acompanamiento }}</ion-col>
+      <ion-col size="8" size-sm="4">Medio pago: {{ vehiculos[0].medio_pago }}</ion-col>
+      <ion-col size="8" size-sm="4">Sede: {{ vehiculos[0].sede }}</ion-col>
+      <ion-col size="8" size-sm="4">CDA: {{ vehiculos[0].CDA }}</ion-col>
+      <ion-col size="8" size-sm="4">Convenio/Taller: {{ vehiculos[0].convenio }}</ion-col>
+      <ion-col size="8" size-sm="4"><ion-button (click)="setOpen(vehiculos[0].placa)" > Ver vehiculo </ion-button></ion-col>
+    </ion-row>
+  </ion-grid>
+
+</ion-content>

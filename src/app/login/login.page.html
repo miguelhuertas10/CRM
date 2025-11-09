@@ -1,0 +1,52 @@
+
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Iniciar sesion</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div id="container">
+    <form [formGroup]="usuario">
+
+      <ion-grid>
+        <ion-row class="ion-align-items-center ion-justify-content-center">
+          <ion-col size="12" sizeMd="6" class="ion-justify-content-center">
+            <ion-card>
+              <ion-row class="ion-align-items-center">
+                <ion-col size="6" sizeMd="6" class="ion-text-center">
+                  <img src="assets/Diagnostiya.webp" alt="Logo" class="img">
+                </ion-col>
+                <ion-col size="6">
+                  <h1>Inicio sesion</h1>
+                  <ion-row >
+                    <ion-col size="12">
+                      <ion-input label="Usuario" labelPlacement="floating" formControlName="usuario" fill="solid"></ion-input>
+                    </ion-col>
+                  </ion-row>
+                  <ion-row >
+                    <ion-col size="12">
+                      <ion-input label="Clave" labelPlacement="floating" type="password" formControlName="clave" fill="solid" (keyup.enter)="enviar()"></ion-input>
+                    </ion-col>
+                  </ion-row>
+                  <ion-row>
+                    <ion-col size="12">
+                    <ion-button (click)="enviar()" expand="block">Iniciar sesion</ion-button>
+                    <ion-button (click)="clave()" expand="block">Olvidaste la clave?</ion-button>
+                    </ion-col>
+                  </ion-row>
+                </ion-col>
+              </ion-row>
+              
+            </ion-card>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+
+    </form>
+  </div>    
+</ion-content>
+

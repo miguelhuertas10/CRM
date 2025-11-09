@@ -1,0 +1,509 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>
+      Gestionar placa: {{placa}}
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <br>
+  <ion-item color="primary">
+    <ion-title>Vehiculo</ion-title>
+  </ion-item>
+  <br>
+  <ion-grid *ngIf="vehiculos[0]!=null">
+    <ion-row>
+      <ion-col size="8" size-sm="4">Placa: {{ vehiculos[0].placa }}</ion-col>
+      <ion-col size="8" size-sm="4">Marca: {{ vehiculos[0].marca }}</ion-col>
+      <ion-col size="8" size-sm="4">Clase: {{ vehiculos[0].clase }}</ion-col>
+      <ion-col size="8" size-sm="4">Cilindraje: {{ vehiculos[0].cilindraje }}</ion-col>
+      <ion-col size="8" size-sm="4">Linea: {{ vehiculos[0].linea }}</ion-col>
+      <ion-col size="8" size-sm="4">Color: {{ vehiculos[0].color }}</ion-col>
+      <ion-col size="8" size-sm="4">Modelo: {{ vehiculos[0].modelo }}</ion-col>
+      <ion-col size="8" size-sm="4">Vencimiento: {{ vehiculos[0].fecha_vrtm }}</ion-col>
+      <ion-col size="8" size-sm="4">Ultima revision: {{ vehiculos[0].fecha_revi }}</ion-col>
+      <ion-col size="8" size-sm="4">Matricula: {{ vehiculos[0].fecha_matr }}</ion-col>
+      <ion-col size="8" size-sm="4">Servicio: {{ vehiculos[0].tipo_servicio }}</ion-col>
+      <ion-col size="8" size-sm="4">Vehiculo: {{ vehiculos[0].tipo_vehiculo }}</ion-col>
+      <ion-col size="8" size-sm="4">Acompañamiento: {{ vehiculos[0].acompanamiento }}</ion-col>
+      <ion-col size="8" size-sm="4">Medio pago: {{ vehiculos[0].medio_pago }}</ion-col>
+      <ion-col size="8" size-sm="4">Sede: {{ vehiculos[0].sede }}</ion-col>
+      <ion-col size="8" size-sm="4">CDA: {{ vehiculos[0].CDA }}</ion-col>
+      <ion-col size="8" size-sm="4">Convenio/Taller: {{ vehiculos[0].convenio }}</ion-col>
+      <ion-col size="8" size-sm="4"><ion-button (click)="setOpenCV(true, vehiculos[0])"> Reportar novedad
+        </ion-button></ion-col>
+    </ion-row>
+  </ion-grid>
+  <br>
+  <ion-item color="primary">
+    <ion-button color="dark" (click)="setOpenC(true)">+</ion-button>
+    <ion-title>Contactos</ion-title>
+  </ion-item>
+  <br>
+  <ion-grid *ngIf="clientes[0]!=null">
+    <ion-row *ngFor=" let data of clientes">
+      <ion-col size="8" size-sm="4">
+        <ion-icon name="shield-checkmark" *ngIf="data.efectividad=='0'" (click)="efectivo(data)"
+          color="dark"></ion-icon>
+        <ion-icon name="shield-checkmark" *ngIf="data.efectividad=='1'" (click)="efectivo(data)"
+          color="success"></ion-icon>
+        Placa: {{ vehiculos[0].placa }}
+      </ion-col>
+      <ion-col size="8" size-sm="4"> Cedula: {{data.cliente}} </ion-col>
+      <ion-col size="8" size-sm="4"> Cliente: {{data.nombre}} </ion-col>
+      <ion-col size="8" size-sm="4"> Celular 1: {{data.celular1}}
+        <ion-icon *ngIf="data.calular1crc=='0'" color="success" name="checkmark-circle"></ion-icon>
+        <ion-icon *ngIf="data.calular1crc=='1'" color="danger" name="close-circle"></ion-icon>
+      </ion-col>
+      <ion-col size="8" size-sm="4"> Celular 2: {{data.celular2}}
+        <ion-icon *ngIf="data.calular2crc=='0'" color="success" name="checkmark-circle"></ion-icon>
+        <ion-icon *ngIf="data.calular2crc=='1'" color="danger" name="close-circle"></ion-icon>
+      </ion-col>
+      <ion-col size="8" size-sm="4"> Email: {{data.email}}
+        <ion-icon *ngIf="data.emailcrc=='0'" color="success" name="checkmark-circle"></ion-icon>
+        <ion-icon *ngIf="data.emailcrc=='1'" color="danger" name="close-circle"></ion-icon>
+      </ion-col>
+      <ion-col size="8" size-sm="4"> Fecha nacimiento: {{data.fecha_nacimiento}} </ion-col>
+      <ion-col size="8" size-sm="4"> Relacion: {{data.tipo_cliente}} </ion-col>
+      <ion-col size="8" size-sm="4"> Actualizado: {{data.origen}} </ion-col>
+      <ion-col size="8" size-sm="4"><ion-button (click)="setOpenCU(true, data)"> Reportar novedad
+        </ion-button></ion-col>
+
+      <!-- BOTON PARA EL CHAT DE WHATSAPP -->
+      <ion-col size="8" size-sm="4">
+        <ion-button (click)="setOpen_Whatsapp(true, data)"> <ion-icon slot="icon-only"
+            name="logo-whatsapp"></ion-icon></ion-button>
+
+        <!-- Badge (Indicador de que hay mensajes no leidos) -->
+        <ion-badge *ngIf="data.nMensaje == 1" color="success" class="badge-indicador">
+          +
+        </ion-badge>
+      </ion-col>
+
+      <!-- BOTON PARA HABILITAR O INHABILITAR EL NUMERO -->
+      <ion-col size="8" size-sm="4">
+        <ion-button *ngIf="data.wsActivo == 1" color="danger" (click)="ActualizarNumeroActivo(data, '0')">HABILITAR MASIVO</ion-button>
+        <ion-button *ngIf="data.wsActivo == 0" color="success" (click)="ActualizarNumeroActivo(data, '1')">INHABILITAR MASIVO</ion-button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <!-- PANEL WHATSAPP CON MODAL -->
+  <ion-modal (keydown.escape)="confirm()" [isOpen]="isModalOpen_Whatsapp" class="whatsapp-modal">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar color="dark">
+          <ion-title>Chat de WhatsApp</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="cerrarChat_Whatsapp()" [strong]="true">Cerrar</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="chat-content">
+
+
+        <!-- Chat activo -->
+        <div class="chat-area">
+
+          <ion-grid *ngIf="vehiculos[0]!=null">
+            <ion-row>
+              <ion-col size="8" size-sm="2">Placa: {{ vehiculos[0].placa }}</ion-col>
+              <ion-col size="8" size-sm="2">Marca: {{ vehiculos[0].marca }}</ion-col>
+              <ion-col size="8" size-sm="2">Clase: {{ vehiculos[0].clase }}</ion-col>
+              <ion-col size="8" size-sm="2">Cilindraje: {{ vehiculos[0].cilindraje }}</ion-col>
+              <ion-col size="8" size-sm="2">Linea: {{ vehiculos[0].linea }}</ion-col>
+              <ion-col size="8" size-sm="2">Color: {{ vehiculos[0].color }}</ion-col>
+              <ion-col size="8" size-sm="2">Modelo: {{ vehiculos[0].modelo }}</ion-col>
+              <ion-col size="8" size-sm="2">Vencimiento: {{ vehiculos[0].fecha_vrtm }}</ion-col>
+              <ion-col size="8" size-sm="2">Ultima revision: {{ vehiculos[0].fecha_revi }}</ion-col>
+              <ion-col size="8" size-sm="2">Servicio: {{ vehiculos[0].tipo_servicio }}</ion-col>
+              <ion-col size="8" size-sm="2">Vehiculo: {{ vehiculos[0].tipo_vehiculo }}</ion-col>
+              <ion-col size="8" size-sm="2">Acompañamiento: {{ vehiculos[0].acompanamiento }}</ion-col>
+              <ion-col size="8" size-sm="2">Sede: {{ vehiculos[0].sede }}</ion-col>
+              <ion-col size="8" size-sm="2">CDA: {{ vehiculos[0].CDA }}</ion-col>
+              <ion-col size="8" size-sm="2">Convenio/Taller: {{ vehiculos[0].convenio }}</ion-col>
+            </ion-row>
+          </ion-grid>
+
+          <!-- Encabezado del chat -->
+          <div class="chat-top-bar">
+
+            <ion-avatar class="contact-avatar">
+              <ion-icon name="person-circle-outline" size="large"></ion-icon>
+            </ion-avatar>
+
+            <div class="contact-name">
+              <strong>{{ vehiculos[0].placa }} / {{ datoNumberWhatsapp.celular1 }}</strong>
+            </div>
+          </div>
+
+          <!-- Spinner cuando está cargando más mensajes -->
+          <ion-spinner *ngIf="cargandoMas" name="crescent" color="primary"
+            class="spinner-cargando-mensajes"></ion-spinner>
+
+          <!-- Mensajes -->
+          <div class="messages" #scrollMe (scroll)="onScroll()">
+
+            <!-- Agrupar mensajes por fecha -->
+            <ng-container *ngFor="let grupoFecha of mensajesAgrupados">
+
+              <!-- Fecha flotante fija -->
+              <div class="floating-date">{{ grupoFecha.key }}</div>
+
+              <!-- Mensajes de ese día -->
+              <ng-container *ngFor="let datoMensaje of grupoFecha.value">
+
+                <!----------------------- MENSAJES DE WHATSAPP ----------------------->
+
+                <!-- ENVIADO -->
+                <div *ngIf="datoMensaje.tipo === 'enviado'" class="message right">
+                  <div class="bubble">
+
+                    <!-- Texto del mensaje (SI EXISTE)-->
+                    <div *ngIf="datoMensaje.mensaje !== ''" class="text">{{ datoMensaje.mensaje }}</div>
+
+                    <!-- Imagen (SI EXISTE) -->
+                    <img *ngIf="datoMensaje.url_media !== ''" [src]="datoMensaje.url_media" alt="Imagen"
+                      class="media-image" />
+
+                    <div class="meta">
+                      {{ formatearHora(datoMensaje.fecha) }}
+                      <ng-container [ngSwitch]="datoMensaje.estado">
+                        <ion-icon *ngSwitchCase="0" name="checkmark-outline" class="check-icon"></ion-icon>
+                        <ion-icon *ngSwitchCase="1" name="checkmark-done-outline" class="check-icon"></ion-icon>
+                        <ion-icon *ngSwitchCase="2" name="checkmark-done-outline" class="check-icon read"></ion-icon>
+                        <ion-icon *ngSwitchCase="4" name="alert-circle-outline"
+                          class="check-icon error-icon"></ion-icon>
+                        <ion-icon *ngSwitchCase="5" name="alert-circle-outline"
+                          class="check-icon error-icon"></ion-icon>
+                      </ng-container>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- RECIBIDO -->
+                <div *ngIf="datoMensaje.tipo === 'recibido'" class="message left">
+                  <div class="bubble">
+
+                    <!-- Texto del mensaje (SI EXISTE)-->
+                    <div *ngIf="datoMensaje.mensaje !== ''" class="text">{{ datoMensaje.mensaje }}</div>
+
+                    <!-- Imagen (SI EXISTE) -->
+                    <img *ngIf="datoMensaje.url_media !== ''" [src]="datoMensaje.url_media" alt="Imagen"
+                      class="media-image" />
+
+                    <div class="meta">
+                      {{ formatearHora(datoMensaje.fecha) }}
+                    </div>
+                  </div>
+                </div>
+
+              </ng-container>
+            </ng-container>
+          </div>
+
+          <!-- Emoji Picker (comentado por ahora) -->
+          <!-- <div *ngIf="mostrarEmojis" class="emoji-container">
+          <emoji-picker (emoji-click)="agregarEmoji($event)"></emoji-picker>
+        </div> -->
+
+          <!-- Input -->
+          <div class="input-bar">
+            <ion-button fill="clear" class="emoji-button" (click)="mostrarEmojis = !mostrarEmojis">
+              <ion-icon name="happy-outline"></ion-icon>
+            </ion-button>
+
+            <ion-input [(ngModel)]="mensajeTexto" placeholder="Escribe un mensaje..." class="message-input"
+              (keydown.enter)="enviarMensaje({ celular: datoNumberWhatsapp.celular1, mensaje: mensajeTexto })"></ion-input>
+
+            <ion-button (click)="enviarMensaje({ celular: datoNumberWhatsapp.celular1, mensaje: mensajeTexto })"
+              fill="clear" class="send-button">
+              <ion-icon name="send-outline"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <br>
+  <!-- <ion-item color="primary">
+    <ion-button color="dark" (click)="setOpen(true)">+</ion-button> <ion-title>Gestiones</ion-title>  
+  </ion-item>
+  <br>
+  <ion-grid *ngIf="gestiones[0]!=null">
+    <ion-row *ngFor=" let data of gestiones">
+      <ion-col size="8" size-sm="4"> Placa: {{data.vehiculo}} </ion-col>
+      <ion-col size="8" size-sm="4"> Cliente: {{data.nombre}} </ion-col>
+      <ion-col size="8" size-sm="4"> fecha: {{data.fecha_gestion}} </ion-col>
+      <ion-col size="8" size-sm="4"> Observacion: {{data.observacion}} </ion-col>
+      <ion-col size="8" size-sm="4"> Accion: {{data.accion}} </ion-col>
+    </ion-row>
+  </ion-grid>
+  <br> -->
+  <ion-item color="primary">
+    <ion-button color="dark" (click)="setOpen(true)">+</ion-button>
+    <ion-title>Negociaciones</ion-title>
+  </ion-item>
+  <br>
+  <ion-grid *ngIf="negociaciones[0]!=null">
+    <ion-row *ngFor=" let data of negociaciones">
+      <ion-col size="8" size-sm="4"> Placa: {{data.vehiculo}} </ion-col>
+      <ion-col size="8" size-sm="4"> Cliente: {{data.nombre}} </ion-col>
+      <ion-col size="8" size-sm="4"> fecha gestion: {{data.fecha_gestion}} </ion-col>
+      <ion-col size="8" size-sm="4"> fecha negociacion: {{data.fecha_negociacion}} </ion-col>
+      <ion-col size="8" size-sm="4"> Observacion: {{data.observacion}} </ion-col>
+      <ion-col size="8" size-sm="4"> Accion: {{data.accion}} </ion-col>
+      <ion-col size="8" size-sm="4"> Valor: {{data.valor}} </ion-col>
+      <ion-col size="8" size-sm="4"> Usuario: {{data.asesor}} </ion-col>
+      <!-- <ion-col size="8" size-sm="4"> Estado: <ion-button (click)="estado(data.id)"> {{data.resultado}} </ion-button> </ion-col> -->
+      <ion-col size="8" size-sm="4"> Estado: {{data.resultado}} </ion-col>
+    </ion-row>
+  </ion-grid>
+  <br>
+
+  <ion-modal (keydown.escape)="confirm()" [isOpen]="isModalOpen">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar color="dark">
+          <ion-title>Ingresar gestion del vehiculo: {{placa}}</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="confirm()" [strong]="true">Confirmar</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content>
+        <form [formGroup]="gestion">
+          <ion-item>
+            <ion-label>Accion</ion-label>
+            <ion-list>
+              <ion-item>
+                <ion-select expand="block" interface="popover" placeholder="Seleccione la accion"
+                  formControlName="accion">
+                  <ion-select-option *ngFor="let dato of acciones.items"
+                    value="{{this.dato.id}}">{{this.dato.accion}}</ion-select-option>
+                </ion-select>
+              </ion-item>
+            </ion-list>
+          </ion-item>
+
+          <ion-item>
+            <ion-label>Cliente</ion-label>
+            <ion-list>
+              <ion-item>
+                <ion-select expand="block" interface="popover" placeholder="Seleccione la accion"
+                  formControlName="cliente">
+                  <ion-select-option *ngFor="let dato of clientes"
+                    value="{{this.dato.cliente}}">{{this.dato.nombre}}</ion-select-option>
+                </ion-select>
+              </ion-item>
+            </ion-list>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="floating">Observacion</ion-label>
+            <ion-textarea formControlName="observacion"></ion-textarea>
+          </ion-item>
+
+          <!-- <ion-item>
+            <ion-label>Tipo de revision</ion-label>
+            <ion-list>
+              <ion-item>
+                <ion-select expand="block" interface="popover" placeholder="Seleccione el tipo de revision" formControlName="revision">
+                  <ion-select-option *ngFor="let dato of tiporev.items" value="{{this.dato.id}}">{{this.dato.tiporevision}}</ion-select-option>
+                </ion-select>
+              </ion-item>
+            </ion-list>
+          </ion-item> -->
+
+          <ion-item>
+            <ion-label>Motivo de no renovacion (Si aplica)</ion-label>
+            <ion-list>
+              <ion-item>
+                <ion-select expand="block" interface="popover" placeholder="Seleccione el motivo"
+                  formControlName="motivo">
+                  <ion-select-option *ngFor="let dato of motivos.items"
+                    value="{{this.dato.id}}">{{this.dato.motivo}}</ion-select-option>
+                </ion-select>
+              </ion-item>
+            </ion-list>
+          </ion-item>
+
+          <!-- <ion-item>
+            <ion-label>Acompañamientos</ion-label>
+            <ion-list>
+              <ion-item>
+                <ion-select expand="block" interface="popover" placeholder="Seleccione el acompañamiento"  formControlName="acompanamiento" >
+                  <ion-select-option *ngFor="let dato of acompanamiento.items" value="{{this.dato.id}}">{{this.dato.acompanamiento}}</ion-select-option>
+                </ion-select>
+              </ion-item>
+            </ion-list>
+          </ion-item> -->
+
+          <ion-item>
+            <ion-label>Fecha negociacion</ion-label>
+            <input type="date" formControlName="fecha_negociacion">
+            <!-- <ion-datetime presentation="date" formControlName="fecha_negociacion"></ion-datetime> -->
+          </ion-item>
+
+          <ion-item color="primary">
+            <ion-label>En caso de ingreso a otro CDA</ion-label>
+          </ion-item>
+
+          <ion-item>
+            <ion-label>Fecha de revision</ion-label>
+            <input type="date" formControlName="fecha_revision">
+            <!-- <ion-datetime presentation="date" formControlName="fecha_negociacion"></ion-datetime> -->
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="floating">CDA</ion-label>
+            <ion-input formControlName="CDA"> </ion-input>
+            <!-- <ion-datetime presentation="date" formControlName="fecha_negociacion"></ion-datetime> -->
+          </ion-item>
+
+          <ion-button expand="block" (click)="enviar()">Guardar</ion-button>
+        </form>
+
+        <br>
+        <ion-item color="dark">
+          <ion-title>Clientes</ion-title>
+        </ion-item>
+        <br>
+        <ion-grid *ngIf="clientes[0]!=null">
+          <ion-row *ngFor=" let data of clientes">
+            <ion-col size="8" size-sm="4"> Cliente: {{data.nombre}} </ion-col>
+            <ion-col size="8" size-sm="4"> Celular 1: {{data.celular1}} </ion-col>
+            <ion-col size="8" size-sm="4"> Celular 2: {{data.celular2}} </ion-col>
+            <ion-col size="8" size-sm="4"> Email: {{data.email}} </ion-col>
+            <ion-col size="8" size-sm="4"> Relacion: {{data.tipo_cliente}} </ion-col>
+          </ion-row>
+        </ion-grid>
+        <br>
+        <ion-item color="dark">
+          <ion-title>Vehiculo</ion-title>
+        </ion-item>
+        <br>
+        <ion-grid *ngIf="vehiculos[0]!=null">
+          <ion-row>
+            <ion-col size="8" size-sm="4">Placa: {{ vehiculos[0].placa }}</ion-col>
+            <ion-col size="8" size-sm="4">Marca: {{ vehiculos[0].marca }}</ion-col>
+            <ion-col size="8" size-sm="4">Cilindraje: {{ vehiculos[0].cilindraje }}</ion-col>
+            <ion-col size="8" size-sm="4">Linea: {{ vehiculos[0].linea }}</ion-col>
+            <ion-col size="8" size-sm="4">Color: {{ vehiculos[0].color }}</ion-col>
+            <ion-col size="8" size-sm="4">Modelo: {{ vehiculos[0].modelo }}</ion-col>
+            <ion-col size="8" size-sm="4">Vencimiento: {{ vehiculos[0].fecha_vrtm }}</ion-col>
+            <ion-col size="8" size-sm="4">Servicio: {{ vehiculos[0].tipo_servicio }}</ion-col>
+          </ion-row>
+        </ion-grid>
+
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <ion-modal (keydown.escape)="confirm()" [isOpen]="isModalOpenC">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar color="dark">
+          <ion-title>Agregar contacto al vehiculo: {{placa}}</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="confirm()" [strong]="true">Confirmar</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content>
+        <form [formGroup]="cliente">
+
+          <ion-item>
+            <ion-label position="floating">Cedula</ion-label>
+            <ion-input formControlName="cedula"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="floating">Nombre</ion-label>
+            <ion-input formControlName="cliente"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="floating">Celular 1</ion-label>
+            <ion-input formControlName="celular1"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="floating">Celular 2</ion-label>
+            <ion-input formControlName="celular2"></ion-input>
+          </ion-item>
+          <ion-item>
+
+            <ion-label position="floating">Email</ion-label>
+            <ion-input formControlName="email"></ion-input>
+          </ion-item>
+
+          <ion-button expand="block" (click)="crear()">Guardar</ion-button>
+
+        </form>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <ion-modal (keydown.escape)="confirm()" [isOpen]="isModalOpenCU">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar color="dark">
+          <ion-title>Reportar novedad en los datos</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="confirm()" [strong]="true">Confirmar</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content>
+        <form [formGroup]="cliente">
+
+          <ion-item>
+            <ion-label position="floating">Insidencia</ion-label>
+            <ion-textarea formControlName="insidencia"></ion-textarea>
+          </ion-item>
+
+          <!-- <ion-item>
+            <ion-label position="floating">Cedula</ion-label>
+            <ion-input formControlName="cedula"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="floating">Nombre</ion-label>
+            <ion-input formControlName="cliente"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="floating">Celular 1</ion-label>
+            <ion-input formControlName="celular1"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="floating">Celular 2</ion-label>
+            <ion-input formControlName="celular2"></ion-input>
+          </ion-item>
+          
+          <ion-item>
+            <ion-label position="floating">Email</ion-label>
+            <ion-input formControlName="email"></ion-input>
+          </ion-item>
+          
+          <ion-item>
+            <ion-label>Nacimiento</ion-label>
+            <ion-datetime presentation="date" formControlName="nacimiento"></ion-datetime>
+          </ion-item> -->
+
+          <ion-button expand="block" (click)="actualizar()">Guardar</ion-button>
+
+        </form>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+</ion-content>

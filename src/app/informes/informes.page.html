@@ -1,0 +1,34 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Informes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <form [formGroup]="Informes">
+    <ion-item>
+      <ion-label>Informe</ion-label>
+      <ion-list>
+        <ion-item>
+          <ion-select interface="popover" placeholder="Seleccione el informe que desea ver" formControlName="informe">
+            <ion-select-option *ngFor="let informe of Infor">{{this.informe.data}}</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-list>
+    </ion-item>
+    <ion-button (click)="datos()" expand="block">Ver informe</ion-button>
+  </form>
+
+  <br>
+
+  <div *ngIf="Dato=='Comercial'" align="center">
+    <iframe title="CRM" width="600" height="373.5" src="https://app.powerbi.com/view?r=eyJrIjoiYWI4ZTU1MmEtYzM3My00Yzk1LThlMjQtZGE4ZDFkZmRiNDI5IiwidCI6IjNhOThiMmM4LWFkOWMtNDU3ZC1iZjQ5LWVlOWUwMWEwNGFhYSJ9" frameborder="0" allowFullScreen="true"></iframe>
+  </div>
+
+  <div *ngIf="Dato=='Seguros'" align="center">
+    <iframe title="Seguros" width="600" height="373.5" src="https://app.powerbi.com/view?r=eyJrIjoiNjBhOTQ4YjUtMDZjNy00NGIwLWIwMDctMWVjMWUyNzkzNzRiIiwidCI6IjNhOThiMmM4LWFkOWMtNDU3ZC1iZjQ5LWVlOWUwMWEwNGFhYSJ9&embedImagePlaceholder=true" frameborder="0" allowFullScreen="true"></iframe>
+  </div>
+</ion-content>

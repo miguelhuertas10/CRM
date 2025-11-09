@@ -1,0 +1,129 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Crear vehiculos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <form [formGroup]="vehiculo">
+    
+    <br>
+    <ion-item color="primary">
+      <ion-title>Datos del vehiculo</ion-title>
+    </ion-item>
+    <br>
+
+    <ion-item>
+      <ion-label position="floating">Placa</ion-label>
+      <ion-input formControlName="placa"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">Marca</ion-label>
+      <ion-input formControlName="marca"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Sede</ion-label>
+      <ion-list>
+        <ion-item>
+          <ion-select expand="block" interface="popover" placeholder="Seleccione la sede" formControlName="sede">
+            <ion-select-option *ngFor="let dato of sedes.items" value="{{this.dato.id}}">{{this.dato.sede}}</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-list>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Servicio</ion-label>
+      <ion-list>
+        <ion-item>
+          <ion-select expand="block" interface="popover" placeholder="Seleccione el servicio del vehiculo" formControlName="servicio">
+            <ion-select-option *ngFor="let dato of servicios.items" value="{{this.dato.id}}">{{this.dato.tiposervicio}}</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-list>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Vehiculo</ion-label>
+      <ion-list>
+        <ion-item>
+          <ion-select expand="block" interface="popover" placeholder="Seleccione el tipo del vehiculo" formControlName="vehiculo">
+            <ion-select-option *ngFor="let dato of vehiculos.items" value="{{this.dato.id}}">{{this.dato.tipovehiculo}}</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-list>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Cilindraje</ion-label>
+      <ion-input formControlName="cilindraje"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">Linea</ion-label>
+      <ion-input formControlName="linea"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">Clase</ion-label>
+      <ion-input formControlName="clase"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">Color</ion-label>
+      <ion-input formControlName="color"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating"> Modelo</ion-label>
+      <ion-input formControlName="modelo"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label>Fecha vencimiento</ion-label>
+      <ion-datetime-button datetime="inicio"></ion-datetime-button>
+      <ion-modal [keepContentsMounted]="true">
+        <ng-template>
+          <ion-datetime presentation="date" id="inicio"  formControlName="fecha_vrtm"></ion-datetime>
+        </ng-template>
+      </ion-modal>
+    </ion-item>
+    <ion-item>
+      <ion-label>Fecha matricula</ion-label>
+      <ion-datetime-button datetime="fin"></ion-datetime-button>
+      <ion-modal [keepContentsMounted]="true">
+        <ng-template>
+          <ion-datetime presentation="date" id="fin"  formControlName="fecha_matr"></ion-datetime>
+        </ng-template>
+      </ion-modal>
+    </ion-item>
+
+    <br>
+    <ion-item color="primary">
+      <ion-title>Datos del propietario</ion-title>
+    </ion-item>
+    <br>
+
+    <ion-item>
+      <ion-label position="floating">Documento</ion-label>
+      <ion-input  formControlName="cedula"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">Nombre</ion-label>
+      <ion-input  formControlName="nombre"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">Celular 1</ion-label>
+      <ion-input  formControlName="celular1"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">Celular 2</ion-label>
+      <ion-input  formControlName="celular2"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">Email</ion-label>
+      <ion-input  formControlName="email"></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" [disabled]="vehiculo.invalid" (click)="enviar()">Agregar</ion-button>
+  </form>
+</ion-content>

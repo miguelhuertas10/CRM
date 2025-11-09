@@ -1,0 +1,56 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Gestionar seguros</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  
+  <form [formGroup]="filtro">
+
+  <ion-item>
+    <table>
+      <tr>
+        <td width="50"> <h5>Fecha</h5> </td>
+        <td width="200">
+          <ion-datetime-button datetime="inicio"></ion-datetime-button>
+          <ion-modal [keepContentsMounted]="true">
+            <ng-template>
+              <ion-datetime presentation="date" id="inicio" formControlName="fecha"></ion-datetime>
+            </ng-template>
+          </ion-modal>
+        </td>
+        <td width="50"> <h5>Placa</h5> </td>
+        <td width="150"> <ion-input formControlName="plac"></ion-input> </td>
+        <td width="100"> <ion-button (click)="buscar()">Buscar</ion-button> </td>
+      </tr>
+    </table>
+  </ion-item>
+  </form>
+
+  <br>
+
+  <br>
+  <ion-item color="primary">
+    <ion-title>Vehiculos</ion-title>
+  </ion-item>
+  <br>
+
+  <ngx-datatable
+  #table
+  class="dark"
+  [columns]="columns"
+  [columnMode]="ColumnMode.force"
+  [headerHeight]="50"
+  [footerHeight]="50"
+  rowHeight="auto"
+  [limit]="100"
+  [selectionType]="SelectionType.single"
+  (select)="setOpen(true, $event)"
+  [rows]="vehiculos.vehiculos"
+  ></ngx-datatable>
+
+</ion-content>

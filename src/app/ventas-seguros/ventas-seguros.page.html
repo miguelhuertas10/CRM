@@ -1,0 +1,66 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Ventas de seguros</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <form [formGroup]="seguro">
+
+    <ion-item>
+      <ion-label position="floating">Cedula</ion-label>
+      <ion-input formControlName="cedula"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Nombre</ion-label>
+      <ion-input formControlName="nombre"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Placa</ion-label>
+      <ion-input formControlName="placa"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Aseguradora</ion-label>
+      <ion-list>
+        <ion-item>
+          <ion-select expand="block" interface="popover" placeholder="Seleccione el tipo del vehiculo" formControlName="aseguradora">
+            <ion-select-option *ngFor="let dato of aseguradora" value="{{this.dato.id}}">{{this.dato.aseguradora}}</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-list>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Inicio de vigencia</ion-label>
+      <ion-datetime-button datetime="inicio"></ion-datetime-button>
+      <ion-modal [keepContentsMounted]="true">
+        <ng-template>
+          <ion-datetime presentation="date" id="inicio"  formControlName="vigencia"></ion-datetime>
+        </ng-template>
+      </ion-modal>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Prima</ion-label>
+      <ion-input formControlName="prima"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Comision</ion-label>
+      <ion-input formControlName="comision"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Comprobante</ion-label>
+      <ion-input formControlName="comprobante"></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" [disabled]="seguro.invalid" (click)="enviar()">Enviar</ion-button>
+  </form>
+</ion-content>

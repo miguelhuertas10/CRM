@@ -1,0 +1,753 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Gestionar pqrs placa: {{placa}}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <br>
+  <ion-item color="primary">
+    <ion-title>Vehiculo</ion-title>
+  </ion-item>
+  <br>
+  <ion-grid *ngIf="vehiculos[0]!=null">
+    <ion-row>
+      <ion-col size="8" size-sm="4">Placa: {{ vehiculos[0].placa }}</ion-col>
+      <ion-col size="8" size-sm="4">Marca: {{ vehiculos[0].marca }}</ion-col>
+      <ion-col size="8" size-sm="4">Clase: {{ vehiculos[0].clase }}</ion-col>
+      <ion-col size="8" size-sm="4">Cilindraje: {{ vehiculos[0].cilindraje }}</ion-col>
+      <ion-col size="8" size-sm="4">Linea: {{ vehiculos[0].linea }}</ion-col>
+      <ion-col size="8" size-sm="4">Color: {{ vehiculos[0].color }}</ion-col>
+      <ion-col size="8" size-sm="4">Modelo: {{ vehiculos[0].modelo }}</ion-col>
+      <ion-col size="8" size-sm="4">Servicio: {{ vehiculos[0].tipo_servicio }}</ion-col>
+      <ion-col size="8" size-sm="4">Vehiculo: {{ vehiculos[0].tipo_vehiculo }}</ion-col>
+      <ion-col size="8" size-sm="4"><ion-button> Actualizar (Beta) </ion-button></ion-col>
+    </ion-row>
+  </ion-grid>
+  <br>
+  <ion-item color="primary">
+    <ion-button color="dark" (click)="setOpenC(true)">+</ion-button>
+    <ion-title>Contactos</ion-title>
+  </ion-item>
+  <br>
+  <ion-grid *ngIf="clientes[0]!=null">
+    <ion-row *ngFor=" let data of clientes">
+      <ion-col size="8" size-sm="4"> Cedula: {{data.cliente}} </ion-col>
+      <ion-col size="8" size-sm="4"> Cliente: {{data.nombre}} </ion-col>
+      <ion-col size="8" size-sm="4"> Celular 1: {{data.celular1}}
+        <ion-icon *ngIf="data.calular1crc=='0'" color="success" name="checkmark-circle"></ion-icon>
+        <ion-icon *ngIf="data.calular1crc=='1'" color="danger" name="close-circle"></ion-icon>
+      </ion-col>
+      <ion-col size="8" size-sm="4"> Celular 2: {{data.celular2}}
+        <ion-icon *ngIf="data.calular2crc=='0'" color="success" name="checkmark-circle"></ion-icon>
+        <ion-icon *ngIf="data.calular2crc=='1'" color="danger" name="close-circle"></ion-icon>
+      </ion-col>
+      <ion-col size="8" size-sm="4"> Email: {{data.email}}
+        <ion-icon *ngIf="data.emailcrc=='0'" color="success" name="checkmark-circle"></ion-icon>
+        <ion-icon *ngIf="data.emailcrc=='1'" color="danger" name="close-circle"></ion-icon>
+      </ion-col>
+      <ion-col size="8" size-sm="4"> Relacion: {{data.tipo_cliente}} </ion-col>
+      <ion-col size="8" size-sm="4"><ion-button> Actualizar (Beta) </ion-button></ion-col>
+    </ion-row>
+  </ion-grid>
+  <br>
+  <ion-item color="primary">
+    <ion-title>Interacciones</ion-title>
+  </ion-item>
+  <br>
+
+  PQRS
+  <ion-grid *ngIf="quejas[0]!=null">
+    <ion-row *ngFor=" let data of quejas">
+      <ion-col>
+        <ion-button *ngIf="data.estado ==0" color="dark" (click)="setOpen(true, data)">+</ion-button>
+        <ion-button (click)="download(data)"> Descarga <ion-icon name="cloud-download"></ion-icon></ion-button>
+      </ion-col>
+      <ion-col size="8" size-sm="4"> Placa: {{data.placa}} </ion-col>
+      <ion-col size="8" size-sm="4"> Cliente: {{data.nombre}} </ion-col>
+      <ion-col size="8" size-sm="4"> Documento: {{data.documento}} </ion-col>
+      <ion-col size="8" size-sm="4"> Recurso: {{data.recurso}} </ion-col>
+      <ion-col size="8" size-sm="4"> Fecha: {{data.fecha}} </ion-col>
+      <ion-col size="8" size-sm="4"> Sede: {{data.sede}} </ion-col>
+      <ion-col size="8" size-sm="4"> Descripcion: {{data.descripcion}} </ion-col>
+      <ion-col>
+        <div *ngIf="data.estado ==1" align="center">
+          <ion-button (click)=" setOpen1(true, data)"> Ver informacion <ion-icon
+              name="cloud-download"></ion-icon></ion-button>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  GESTIONES
+  <ion-grid *ngIf="gestiones[0]!=null">
+    <ion-row *ngFor=" let data of gestiones">
+      <ion-col size="8" size-sm="4"> Placa: {{data.vehiculo}} </ion-col>
+      <ion-col size="8" size-sm="4"> Cliente: {{data.nombre}} </ion-col>
+      <ion-col size="8" size-sm="4"> Asesor: {{data.asesor}} </ion-col>
+      <ion-col size="8" size-sm="4"> fecha: {{data.fecha_gestion}} </ion-col>
+      <ion-col size="8" size-sm="4"> recordatorio: {{data.fecha_negociacion}} </ion-col>
+      <ion-col size="8" size-sm="4"> Observacion: {{data.observacion}} </ion-col>
+      <ion-col size="8" size-sm="4"> Accion: {{data.accion}} </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  GESTIONES COMERCIAL
+  <ion-grid *ngIf="negociaciones[0]!=null">
+    <ion-row *ngFor=" let data of negociaciones">
+      <ion-col size="8" size-sm="4"> Placa: {{data.vehiculo}} </ion-col>
+      <ion-col size="8" size-sm="4"> Cliente: {{data.nombre}} </ion-col>
+      <ion-col size="8" size-sm="4"> Asesor: {{data.asesor}} </ion-col>
+      <ion-col size="8" size-sm="4"> fecha: {{data.fecha_gestion}} </ion-col>
+      <ion-col size="8" size-sm="4"> recordatorio: {{data.fecha_negociacion}} </ion-col>
+      <ion-col size="8" size-sm="4"> Observacion: {{data.observacion}} </ion-col>
+      <ion-col size="8" size-sm="4"> Accion: {{data.accion}} </ion-col>
+    </ion-row>
+  </ion-grid>
+  <br>
+
+
+  <ion-modal (keydown.escape)="confirm()" [isOpen]="isModalOpen">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar color="dark">
+          <ion-title>Ingresar gestion del vehiculo: {{placa}}</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="confirm()" [strong]="true">Confirmar</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content>
+        <form [formGroup]="gestion">
+          <ion-item>
+            <ion-label> Procedente </ion-label>
+            <ion-checkbox formControlName="procediente"></ion-checkbox>
+          </ion-item>
+
+          <ion-item>
+            <ion-input label="Procedencia razon" labelPlacement="floating" formControlName="razon"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label>Severidad</ion-label>
+            <ion-list>
+              <ion-item>
+                <ion-select expand="block" interface="popover" placeholder="Seleccione la severidad"
+                  formControlName="severidad">
+                  <ion-select-option value="0">Bajo</ion-select-option>
+                  <ion-select-option value="1">Medio</ion-select-option>
+                  <ion-select-option value="2">Alto</ion-select-option>
+                </ion-select>
+              </ion-item>
+            </ion-list>
+          </ion-item>
+
+          <ion-item>
+            <ion-label>Complejidad</ion-label>
+            <ion-list>
+              <ion-item>
+                <ion-select expand="block" interface="popover" placeholder="Seleccione la complejidad"
+                  formControlName="complejidad">
+                  <ion-select-option value="0">Bajo</ion-select-option>
+                  <ion-select-option value="1">Medio</ion-select-option>
+                  <ion-select-option value="2">Alto</ion-select-option>
+                </ion-select>
+              </ion-item>
+            </ion-list>
+          </ion-item>
+
+          <ion-item>
+            <ion-label>Impacto</ion-label>
+            <ion-list>
+              <ion-item>
+                <ion-select expand="block" interface="popover" placeholder="Seleccione la impacto"
+                  formControlName="impacto">
+                  <ion-select-option value="0">Bajo</ion-select-option>
+                  <ion-select-option value="1">Medio</ion-select-option>
+                  <ion-select-option value="2">Alto</ion-select-option>
+                </ion-select>
+              </ion-item>
+            </ion-list>
+          </ion-item>
+
+          <ion-item>
+            <ion-input label="Informacion adicional" labelPlacement="floating"
+              formControlName="informacion_adicional"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label>Solucion inmediata</ion-label>
+            <ion-checkbox formControlName="solucion"></ion-checkbox>
+          </ion-item>
+
+          <ion-item>
+            <ion-input label="Cual?" labelPlacement="floating" formControlName="cual"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label>Solicitud de accion correctiva</ion-label>
+            <ion-checkbox formControlName="solicitud_correctiva"></ion-checkbox>
+          </ion-item>
+
+          <ion-item>
+            <ion-input label="Numero de accion correctiva" type="number" labelPlacement="floating"
+              formControlName="numero_correctiva"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label>Fecha de solucion</ion-label>
+            <ion-datetime presentation="date" formControlName="fecha_solucion"></ion-datetime>
+          </ion-item>
+
+          <ion-item>
+            <ion-input label="Costo" labelPlacement="floating" type="number" formControlName="costo"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-textarea [autoGrow]="true" label="Manera de solucion" labelPlacement="floating"
+              formControlName="manera_solucion"></ion-textarea>
+          </ion-item>
+
+          <ion-button [disabled]="gestion.invalid" expand="block" (click)="enviar()">Guardar</ion-button>
+
+        </form>
+        <br>
+        PQRS
+        <ion-grid *ngIf="quejas[0]!=null">
+          <ion-row *ngFor=" let data of quejas">
+            <ion-col size="8" size-sm="4"> Placa: {{data.placa}} </ion-col>
+            <ion-col size="8" size-sm="4"> Cliente: {{data.nombre}} </ion-col>
+            <ion-col size="8" size-sm="4"> Documento: {{data.documento}} </ion-col>
+            <ion-col size="8" size-sm="4"> Recurso: {{data.recurso}} </ion-col>
+            <ion-col size="8" size-sm="4"> Fecha: {{data.fecha}} </ion-col>
+            <ion-col size="8" size-sm="4"> Sede: {{data.sede}} </ion-col>
+            <ion-col size="8" size-sm="4"> Descripcion: {{data.descripcion}} </ion-col>
+          </ion-row>
+        </ion-grid>
+
+
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <ion-modal (keydown.escape)="confirm()" [isOpen]="isModalOpenC">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar color="dark">
+          <ion-title>Ingresar cliente del vehiculo: {{placa}}</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="confirm()" [strong]="true">Confirmar</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content>
+        <form [formGroup]="cliente">
+
+          <ion-item>
+            <ion-label position="floating">Cedula</ion-label>
+            <ion-input formControlName="cedula"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="floating">Nombre</ion-label>
+            <ion-input formControlName="cliente"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="floating">Celular 1</ion-label>
+            <ion-input formControlName="celular1"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="floating">Celular 2</ion-label>
+            <ion-input formControlName="celular2"></ion-input>
+          </ion-item>
+          <ion-item>
+
+            <ion-label position="floating">Email</ion-label>
+            <ion-input formControlName="email"></ion-input>
+          </ion-item>
+
+          <ion-button expand="block" (click)="crear()">Guardar</ion-button>
+
+        </form>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <ion-modal (keydown.escape)="confirm()" [isOpen]="isModalOpen1">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar color="dark">
+          <ion-title>Datos PQRS cliente del vehiculo: {{placa}}</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="confirm()" [strong]="true">Confirmar</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content>
+        <form [formGroup]="Quejas">
+          <ion-item>
+            <ion-label> Procedente </ion-label>
+            <ion-checkbox formControlName="procediente"></ion-checkbox>
+          </ion-item>
+
+          <ion-item>
+            <ion-input label="Procedencia razon" labelPlacement="floating" formControlName="razon" readonly></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label>Severidad</ion-label>
+            <ion-list>
+              <ion-item>
+                <ion-select expand="block" interface="popover" placeholder="Seleccione la severidad"
+                  formControlName="severidad">
+                  <ion-select-option value="0">Bajo</ion-select-option>
+                  <ion-select-option value="1">Medio</ion-select-option>
+                  <ion-select-option value="2">Alto</ion-select-option>
+                </ion-select>
+              </ion-item>
+            </ion-list>
+          </ion-item>
+
+          <ion-item>
+            <ion-label>Complejidad</ion-label>
+            <ion-list>
+              <ion-item>
+                <ion-select expand="block" interface="popover" placeholder="Seleccione la complejidad"
+                  formControlName="complejidad">
+                  <ion-select-option value="0">Bajo</ion-select-option>
+                  <ion-select-option value="1">Medio</ion-select-option>
+                  <ion-select-option value="2">Alto</ion-select-option>
+                </ion-select>
+              </ion-item>
+            </ion-list>
+          </ion-item>
+
+          <ion-item>
+            <ion-label>Impacto</ion-label>
+            <ion-list>
+              <ion-item>
+                <ion-select expand="block" interface="popover" placeholder="Seleccione la impacto"
+                  formControlName="impacto">
+                  <ion-select-option value="0">Bajo</ion-select-option>
+                  <ion-select-option value="1">Medio</ion-select-option>
+                  <ion-select-option value="2">Alto</ion-select-option>
+                </ion-select>
+              </ion-item>
+            </ion-list>
+          </ion-item>
+
+          <ion-item>
+            <ion-input label="Informacion adicional" labelPlacement="floating" formControlName="informacion_adicional"
+              readonly></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label>Solucion inmediata</ion-label>
+            <ion-checkbox formControlName="solucion"></ion-checkbox>
+          </ion-item>
+
+          <ion-item>
+            <ion-input label="Cual?" labelPlacement="floating" formControlName="cual" readonly></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label>Solicitud de accion correctiva</ion-label>
+            <ion-checkbox formControlName="solicitud_correctiva"></ion-checkbox>
+          </ion-item>
+
+          <ion-item>
+            <ion-input label="Numero de accion correctiva" type="number" labelPlacement="floating"
+              formControlName="numero_correctiva" readonly></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label>Fecha de solucion</ion-label>
+            <ion-input type="date" formControlName="fecha_solucion" readonly></ion-input>
+          </ion-item>
+
+
+          <ion-textarea [autoGrow]="true" label="Manera de solucion" labelPlacement="floating"
+            formControlName="manera_solucion" readonly></ion-textarea>
+          <br><br>
+          <ion-button expand="block" (click)="generarPDF()"> Descargar formato </ion-button>
+        </form>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>
+
+<div id="pdfTable" *ngIf="mostrarPDF">
+  <br>
+  <table align="center" border="1">
+    <tr>
+      <td WIDTH="200" rowspan="4" align="center"> <img src="../assets/Logof.png" height="100"> </td>
+      <td style="font-size: 15px;" WIDTH="500" rowspan="4" align="center"><b>FORMATO QUEJAS, RECLAMOS Y APELACIONES</b>
+      </td>
+    </tr>
+    <tr>
+      <td WIDTH="100" align="center">Código: INS-F-005</td>
+    </tr>
+    <tr>
+      <td align="center">Versión: 05</td>
+    </tr>
+    <tr>
+      <td align="center">Fecha: 2024/07/09</td>
+    </tr>
+  </table>
+  <br>
+
+  <table align="center" border="1">
+    <tr>
+      <td WIDTH="200" align="center"><b>CONSECUTIVO:</b></td>
+      <td WIDTH="200" align="center">{{quejasPqr.radicado}}</td>
+      <td rowspan="4" WIDTH="200" align="center"><b>RECURSO A INTERPONER (tenga en cuenta la definición de queja y
+          apelación)</b></td>
+      <td WIDTH="200" align="center"><b>QUEJA</b><ion-icon *ngIf="quejasPqr.recurso == 'QUEJA'" color="danger"
+          name="close-outline"></ion-icon> </td>
+    </tr>
+    <tr>
+      <td align="center"><b>FECHA:</b></td>
+      <td align="center">{{quejasPqr.fecha | date:"dd 'de' MMMM 'de' yyyy" }}</td>
+      <td align="center"><b>PETICIÓN</b><ion-icon *ngIf="quejasPqr.recurso == 'PETICIÓN'" color="danger"
+          name="close-outline"></ion-icon></td>
+    </tr>
+    <tr>
+      <td align="center"><b>HORA:</b></td>
+      <td align="center">{{quejasPqr.fecha | date:'h:mm a' }}</td>
+      <td align="center"><b>SUGERENCIA</b><ion-icon *ngIf="quejasPqr.recurso == 'SUGERENCIA'" color="danger"
+          name="close-outline"></ion-icon></td>
+    </tr>
+    <tr>
+      <td align="center"></td>
+      <td align="center"> </td>
+      <td align="center"><b>APELACION</b><ion-icon *ngIf="quejasPqr.recurso == 'APELACION'" color="danger"
+          name="close-outline"></ion-icon></td>
+    </tr>
+  </table>
+
+  <table align="center" border="1">
+    <tr style="background-color: #E5E8E8;">
+      <td WIDTH="800" colspan="4" align="center"><b>1. DATOS DEL RECEPTOR DE LA QUEJA O APELACION</b></td>
+    </tr>
+    <tr>
+      <td rowspan="4" WIDTH="200" align="center"><b>ÁREA ENCARGADA</b></td>
+      <td rowspan="4" WIDTH="200" align="center">CALIDAD - JURÍDICA</td>
+      <td colspan="2" WIDTH="200" align="center"><b>MEDIO:</b></td>
+    </tr>
+    <tr>
+      <td style="font-size: 10px;" align="center">Teléfono</td>
+      <td style="font-size: 10px;" align="center">Correo Postal</td>
+    </tr>
+    <tr>
+      <td style="font-size: 10px;" align="center">Correo Electrónico</td>
+      <td style="font-size: 10px;" rowspan="2" align="center">Otro: ¿Cuál?</td>
+    </tr>
+    <tr>
+      <td style="font-size: 10px;" align="center">En persona</td>
+      <td align="center"></td>
+    </tr>
+  </table>
+
+  <table align="center" border="1">
+    <tr style="background-color: #E5E8E8;">
+      <td WIDTH="800" colspan="6" align="center"><b>2. DATOS DEL RECLAMANTE</b></td>
+    </tr>
+    <tr>
+      <td WIDTH="133" align="center"><b>Nombre:</b></td>
+      <td WIDTH="133" align="center">{{quejasPqr.nombre}} </td>
+      <td WIDTH="133" align="center"><b>DOCUMENTO DE IDENTIDAD:</b></td>
+      <td colspan="3" WIDTH="133" align="center">{{quejasPqr.documento}}</td>
+    </tr>
+    <tr>
+      <td align="center"><b>E-mail:</b></td>
+      <td align="center">{{quejasPqr.email}}</td>
+      <td align="center"><b>TELÉFONO</b></td>
+      <td align="center">{{quejasPqr.telefono}}</td>
+      <td align="center"><b>CELULAR</b></td>
+      <td align="center">{{quejasPqr.celular}}</td>
+    </tr>
+    <tr>
+      <td align="center"><b>DIRECCION:</b></td>
+      <td align="center">{{quejasPqr.direccion}}</td>
+      <td align="center"><b>PLACA</b></td>
+      {{quejasPqr.placa}}
+    </tr>
+  </table>
+  <table align="center" border="1">
+    <tr style="background-color: #E5E8E8;">
+      <td WIDTH="800" colspan="6" align="center"><b>3. DESCRIPCIÓN DE LA QUEJA O APELACION</b></td>
+    </tr>
+    <tr>
+      <td WIDTH="800" colspan="6" align="left"><b>CLASIFICACION DE LA QUEJA O APELACIÓN</b></td>
+    </tr>
+    <tr>
+      <td>
+        <table>
+          <tr>
+            <td WIDTH="400" align="left">1. Servicio no prestado/ o prestado parcialmente
+              <div style="float: right;" *ngFor="let dato of clasificaciones">
+                <ion-icon style="font-size: 10px;" *ngIf="dato.clasificacion=='1'" color="danger"
+                  name="close-outline"></ion-icon>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td align="left">2. Duración Del proceso de inspección excesivo. (tome como marco
+              de
+              referencia una duración de 50 minutos)
+              <div style="float: right;" *ngFor="let dato of clasificaciones">
+                <ion-icon style="font-size: 10px;" *ngIf="dato.clasificacion=='2'" color="danger"
+                  name="close-outline"></ion-icon>
+              </div>
+            </td>
+            <td align="center"></td>
+          </tr>
+          <tr>
+            <td align="left">3. Condiciones físicas inadecuadas (planta física)
+              <div style="float: right;" *ngFor="let dato of clasificaciones">
+                <ion-icon style="font-size: 10px;" *ngIf="dato.clasificacion=='3'" color="danger"
+                  name="close-outline"></ion-icon>
+              </div>
+            </td>
+            <td align="center"></td>
+          </tr>
+          <tr>
+            <td  align="left">4. Atención al cliente deficiente
+              <div style="float: right;" *ngFor="let dato of clasificaciones">
+                <ion-icon style="font-size: 10px;" *ngIf="dato.clasificacion=='4'" color="danger"
+                  name="close-outline"></ion-icon>
+              </div>
+            </td>
+            <td align="center"></td>
+          </tr>
+          <tr>
+            <td  align="left">5. Mal procesamiento de la información (datos personales
+              incorrectos)
+              <div style="float: right;" *ngFor="let dato of clasificaciones">
+                <ion-icon style="font-size: 10px;" *ngIf="dato.clasificacion=='5'" color="danger"
+                  name="close-outline"></ion-icon>
+              </div>
+            </td>
+            <td align="center"></td>
+          </tr>
+          <tr>
+            <td align="left">6. Tiempo excesivo de cargue de la información
+              <div style="float: right;" *ngFor="let dato of clasificaciones">
+                <ion-icon style="font-size: 10px;" *ngIf="dato.clasificacion=='6'" color="danger"
+                  name="close-outline"></ion-icon>
+              </div>
+            </td>
+            <td align="center"></td>
+          </tr>
+          <tr>
+            <td  align="left">7. Poca orientación durante la prestación del servicio
+              <div style="float: right;" *ngFor="let dato of clasificaciones">
+                <ion-icon style="font-size: 10px;" *ngIf="dato.clasificacion=='7'" color="danger"
+                  name="close-outline"></ion-icon>
+              </div>
+            </td>
+            <td align="center"></td>
+          </tr>
+        </table>
+      </td>
+      <td style="align-content: baseline;" WIDTH="400"><b>DESCRIPCION GENERAL:</b>
+        <br>
+        {{quejasPqr.descripcion}}
+      </td>
+    </tr>
+
+
+  </table>
+  <table align="center" border="1">
+    <tr>
+      <td style="font-size: 10px;" WIDTH="400" align="left">Que es una Queja: Expresión de insatisfacción, diferente de
+        la apelación, presentada por una persona u organización a un organismo de inspección, relacionada con las
+        actividades de dicho organismo, para la que se espera una respuesta.
+        Que es una Apelación: Solicitud del proveedor (cliente) del ítem de inspección (vehículo) al organismo de
+        inspección (CDA) de reconsiderar la decisión que tomó en relación con dicho ítem.</td>
+      <td style="align-content: start;" WIDTH="400" align="center">
+        <b>Firma del Reclamante:</b> <br>
+        <img [src]="quejas[0].firma" height="80">
+      </td>
+    </tr>
+  </table>
+  <table align="center" border="1">
+    <tr style="background-color: #E5E8E8;">
+      <td WIDTH="800" colspan="6" align="center"><b>4. EVALUACION DE LA QUEJA O APELACIÓN</b></td>
+    </tr>
+    <tr>
+      <td style="font-size: 10px;" WIDTH="400" align="left">Procedente <ion-icon *ngIf="solucion.procediente == true"
+          color="danger" name="close-outline"></ion-icon>
+        <hr>Improcedente <ion-icon *ngIf="solucion.procediente == false" color="danger" name="close-outline"></ion-icon>
+      </td>
+      <td WIDTH="400" align="left">Razón: {{solucion.razon}} </td>
+    </tr>
+    <tr>
+      <table align="center" border="1">
+        <tr>
+          <td WIDTH="100" align="left"></td>
+          <td WIDTH="100" align="left">Bajo</td>
+          <td WIDTH="100" align="left">Medio</td>
+          <td WIDTH="100" align="left">Alto</td>
+        </tr>
+        <tr>
+          <td style="font-size: 10px;" align="center">Severidad</td>
+          <td align="center"><ion-icon *ngIf="solucion.severidad == '0' " color="danger"
+              name="close-outline"></ion-icon></td>
+          <td align="center"><ion-icon *ngIf="solucion.severidad == '1' " color="danger"
+              name="close-outline"></ion-icon></td>
+          <td align="center"><ion-icon *ngIf="solucion.severidad == '2' " color="danger"
+              name="close-outline"></ion-icon></td>
+        </tr>
+        <tr>
+          <td style="font-size: 10px;" align="center">Complejidad</td>
+          <td align="center"><ion-icon *ngIf="solucion.complejidad == '0' " color="danger"
+              name="close-outline"></ion-icon></td>
+          <td align="center"><ion-icon *ngIf="solucion.complejidad == '1' " color="danger"
+              name="close-outline"></ion-icon></td>
+          <td align="center"><ion-icon *ngIf="solucion.complejidad == '2' " color="danger"
+              name="close-outline"></ion-icon></td>
+        </tr>
+        <tr>
+          <td style="font-size: 10px;" align="center">Impacto</td>
+          <td align="center"><ion-icon *ngIf="solucion.impacto == '0' " color="danger" name="close-outline"></ion-icon>
+          </td>
+          <td align="center"><ion-icon *ngIf="solucion.impacto == '1' " color="danger" name="close-outline"></ion-icon>
+          </td>
+          <td align="center"><ion-icon *ngIf="solucion.impacto == '2' " color="danger" name="close-outline"></ion-icon>
+          </td>
+        </tr>
+      </table>
+      <td WIDTH="400" align="left">INFORMACIÓN ADICIONAL: {{solucion.informacion_adicional}}</td>
+    </tr>
+    <tr>
+      <td colspan="4" align="left">SOLUCION INMEDIATA <ion-icon *ngIf="solucion.solucion ==true" color="danger"
+          name="close-outline"></ion-icon> CUAL?
+        <hr> {{solucion.cual}}
+      </td>
+    </tr>
+    <tr>
+      <td align="left" colspan="2">
+        <table>
+          <tr>
+            <td width="390" align="left">SOLICITUD DE ACCIÓN CORRECTIVA</td>
+            <td align="left" style="border-left: 1px solid black;"><ion-icon
+                *ngIf="solucion.solicitud_correctiva == true" color="danger" name="close-outline"></ion-icon></td>
+            <td align="left" style="border-left: 1px solid black;">NÚMERO DE ACCIÓN CORRECTIVA Y/O PREVENTIVA:
+              {{solucion.numero_correctiva}}</td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">FECHA DE SOLUCION DE LA QUEJA O APELACIÓN</td>
+      <td align="left">{{solucion.fecha_solucion | date:"dd 'de' MMMM 'de' yyyy" }}</td>
+    </tr>
+    <tr>
+      <td colspan="4" align="left">MANERA DE SOLUCION:
+        <hr> {{solucion.manera_solucion}}
+      </td>
+    </tr>
+    <tr>
+      <td colspan="4" style="font-size: 10px;" align="left">Los datos obtenidos por el cliente deben tratarse como
+        información confidencial. Dicha información se recibirá y custodiara como parte de los registros del CDA, la ley
+        1581 establece <b>“Por la cual se dictan disposiciones generales para la protección de datos personales”.</b>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">RESPONSABLE DE LA SOLUCION</td>
+      <td align="left">{{asesor}}</td>
+    </tr>
+  </table>
+  <table align="center" border="1">
+    <tr style="background-color: #E5E8E8;">
+      <td WIDTH="800" colspan="6" align="center"><b>5. SEGUIMIENTO DE LA QUEJA O APELACIÓN:
+          calidad&commat;diagnostiya.com - auxiliarcalidaddgya&commat;gmail.com -
+          coordinadorjuridico&commat;diagnostiya.com</b></td>
+    </tr>
+    <tr>
+      <td WIDTH="100" align="center"><b>ACCIÓN</b></td>
+      <td WIDTH="100" align="center"><b>FECHA</b></td>
+      <td WIDTH="100" align="center"><b>REALIZADO POR</b></td>
+      <td WIDTH="100" align="center"><b>OBSERVACIONES</b></td>
+    </tr>
+    <tr>
+      <td style="font-size: 10px;" align="center">Recepción de la Queja o apelación</td>
+      <td align="center"></td>
+      <td align="center"></td>
+      <td align="center"></td>
+    </tr>
+    <tr>
+      <td style="font-size: 10px;" align="center">Evaluación de la Queja o apelación</td>
+      <td align="center"></td>
+      <td align="center"></td>
+      <td align="center"></td>
+    </tr>
+    <tr>
+      <td style="font-size: 10px;" align="center">Solución de la Queja o apelación</td>
+      <td align="center"></td>
+      <td align="center"></td>
+      <td align="center"></td>
+    </tr>
+    <tr>
+      <td style="font-size: 10px;" align="center">Información al Reclamante (Si Aplica)</td>
+      <td align="center"></td>
+      <td align="center"></td>
+      <td align="center"></td>
+    </tr>
+  </table>
+
+  <br>
+
+  <table align="center" border="1">
+    <tr style="background-color: gray;">
+      <td WIDTH="800" colspan="4" align="center"><b>ACUSO RECIBO QUEJAS O APELACIONES</b></td>
+    </tr>
+    <tr>
+      <td WIDTH="200" align="center"><b>Fecha:</b></td>
+      <td WIDTH="200" align="center"></td>
+      <td WIDTH="200" align="center"><b>Placa:</b></td>
+      <td WIDTH="200" align="center"></td>
+    </tr>
+    <tr>
+      <td align="center"><b>Nombre:</b></td>
+      <td align="center"></td>
+      <td align="center"><b>Teléfono:</b></td>
+      <td align="center"> </td>
+    </tr>
+    <tr>
+      <td align="center"><b>Dirección:</b></td>
+      <td align="center"></td>
+      <td align="center"><b>Correo:</b></td>
+      <td align="center"> </td>
+    </tr>
+    <tr>
+      <td align="left" colspan="4">
+        <table>
+          <tr>
+            <td WIDTH="200" align="center" style="background-color: gray;">Queja</td>
+            <td WIDTH="50" align="center" style="border-left: 1px solid black;"></td>
+            <td WIDTH="100" align="center" style="background-color: gray;">Apelación</td>
+            <td WIDTH="50" align="center" style="border-left: 1px solid black;"></td>
+            <td WIDTH="200" align="center" style="background-color: gray;">Petición</td>
+            <td WIDTH="50" align="center" style="border-left: 1px solid black;"></td>
+            <td WIDTH="100" align="center" style="background-color: gray;">Sugerencia</td>
+            <td WIDTH="50" align="center" style="border-left: 1px solid black;"></td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="4" style="font-size: 12px;" align="center">POR MEDIO DEL PRESENTE DOCUMENTO SE ACUSA RECIBO DE LA
+        QUEJA Y/O APELACIÓN. SE DA INICIO AL PROCESO DE QUEJA Y/O APELACIÓN CORRESPONDIENTE A LO ARRIBA MENCIONADO, POR
+        EL CUÁL EL CDA INICIA EL PROCESO DE INVESTIGACIÓN Y RESPUESTA EN LOS TIEMPOS ESTABLECIDOS POR EL ORGANISMO, POR
+        LO CUAL EN LOS PRÓXIMOS DÍAS RECIBIRÁ RESPUESTA OFICIAL DE LA DECISIÓN TOMADA.</td>
+    </tr>
+  </table>
+  <br>
+</div>

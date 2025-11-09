@@ -1,0 +1,51 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start"><!-- Botón para abrir el menú lateral -->
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Editar sede</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+  <ion-grid>
+    <ion-row >
+      <ion-col>Editar Sedes </ion-col>
+    </ion-row>
+    <ion-row *ngFor="let dato of sedes.items">
+      <ion-col>{{dato.sede}} </ion-col>
+      <ion-col><ion-button (click)="setOpen(true, dato)"  color="dark">EDITAR</ion-button></ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-modal (keydown.escape)="confirm()" [isOpen]="isModalOpen">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar color="dark">
+          <ion-title>Actualizar los datos</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="confirm()" [strong]="true">Cerrar</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content>
+        <form [formGroup]="editar">
+          <ion-item>
+            <ion-label position="floating">Sede</ion-label>
+            <ion-input formControlName="sede"></ion-input>
+          </ion-item>
+          <ion-button id="present-alert" expand="block" (click)="actualizar()"  color="dark">enviar</ion-button>
+        </form>
+        <ion-alert
+        trigger="present-alert"
+        header="Dato actualizado con exito"
+        [buttons]="alertButtons"
+        (didDismiss)="setResult($event)"
+      ></ion-alert> 
+      </ion-content>
+    </ng-template>
+  </ion-modal>

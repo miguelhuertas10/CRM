@@ -1,0 +1,29 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Seleccionar campaña</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <form [formGroup]="campana">
+
+    <ion-item>
+      <ion-label>Campaña</ion-label>
+      <ion-list>
+        <ion-item>
+          <ion-select expand="block" interface="popover" placeholder="Seleccione la campaña" formControlName="campana">
+            <ion-select-option *ngFor="let dato of campanas.items" value="{{this.dato.id}}">{{this.dato.campana}}</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-list>
+    </ion-item>
+  
+    <ion-button (click)="enviar()" expand="block">Enviar</ion-button>
+  
+  </form>
+
+</ion-content>

@@ -1,0 +1,21 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start"><!-- Botón para abrir el menú lateral -->
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Crear campañas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <form [formGroup]="crear">
+    <ion-item>
+      <ion-input label="Nombre de la campaña" labelPlacement="floating" formControlName="campana"></ion-input>    
+    </ion-item>
+    <ion-button id="present-alert" expand="block" (click)="crearDato()">Enviar</ion-button>
+  </form>
+</ion-content>

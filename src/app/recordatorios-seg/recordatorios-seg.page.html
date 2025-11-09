@@ -1,0 +1,48 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Recordatorios</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <form [formGroup]="filtro">
+  
+    <ion-grid>
+      <ion-row>
+        <ion-col size-sm="3">
+          <ion-list>
+            <ion-item>
+              <ion-select expand="block" interface="popover" placeholder="Seleccione el tipo de recordatorio" formControlName="tipoRec">
+                <ion-select-option value="No programado">No programado</ion-select-option>
+                <ion-select-option value="Programado">Programado</ion-select-option>
+              </ion-select>
+            </ion-item>
+          </ion-list>
+        </ion-col>
+
+        <ion-col size-sm="3">
+          <ion-button (click)="buscar()">Buscar</ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+  </form>
+
+  <ngx-datatable
+  #table
+  class="dark"
+  [columns]="columns"
+  [columnMode]="ColumnMode.force"
+  [headerHeight]="50"
+  [footerHeight]="50"
+  rowHeight="auto"
+  [limit]="100"
+  [selectionType]="SelectionType.single"
+  (select)="setOpen(true, $event)"
+  [rows]="vehiculos"
+  ></ngx-datatable>
+
+</ion-content>

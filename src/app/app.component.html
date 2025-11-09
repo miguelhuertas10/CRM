@@ -1,0 +1,36 @@
+<ion-app>
+  <ion-split-pane when="false" contentId="main-content">
+    <ion-menu contentId="main-content" type="overlay">
+      <ion-content>
+        <ion-list id="inbox-list">
+          <img src="./assets/Logo.png" alt="">
+          <ion-list-header color="primary">Bienvenid@: {{asesor}} </ion-list-header><br>
+          <!-- <ion-note color="primary">hi@ionicframework.com</ion-note> -->
+
+          <ion-menu-toggle auto-hide="false" *ngFor="let p of appPages; let i = index">
+            <ion-item color="dark" routerDirection="root" [routerLink]="[p.url]" lines="none" detail="false" routerLinkActive="selected">
+              <ion-icon slot="start" [ios]="p.icon + '-outline'" [md]="p.icon + '-sharp'"></ion-icon>
+              <ion-label>{{ p.title }}</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+        </ion-list>
+        <ion-button (click)="salir()" expand="block">Salir</ion-button>
+      </ion-content>
+    </ion-menu>
+    <ion-router-outlet id="main-content"></ion-router-outlet>
+  </ion-split-pane>
+</ion-app>
+<ion-fab *ngIf='logueado' slot="fixed" vertical="top" horizontal="end">
+  <div *ngIf="notif?.length > 0; else noNotif" class="notify">
+   {{ notif }}
+  </div>
+
+<ng-template #noNotif>
+  <div class="spinner-container">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+  </div>
+</ng-template>
+  <ion-fab-button (click)="irAChats()"  >
+    <ion-icon  name="notifications" ></ion-icon>
+  </ion-fab-button>
+</ion-fab>

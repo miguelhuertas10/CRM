@@ -1,0 +1,78 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>
+      Masivos
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <form [formGroup]="filtro">
+
+    <ion-grid>
+      <ion-row>
+
+        <ion-col size-sm="3">
+          <ion-list>
+            <ion-item>
+              <ion-select expand="block" interface="popover" placeholder="Seleccione la plantilla" formControlName="masivo">
+                <ion-select-option value="1">Primera vez</ion-select-option>
+                <ion-select-option value="2">Segunda vez</ion-select-option>
+                <ion-select-option value="3">Tercera vez</ion-select-option>
+              </ion-select>
+            </ion-item>
+          </ion-list>
+        </ion-col>
+
+        <ion-col size-sm="3">
+          <ion-datetime-button datetime="inicio"></ion-datetime-button>
+          <ion-modal [keepContentsMounted]="true">
+            <ng-template>
+              <ion-datetime presentation="date" id="inicio" formControlName="fecha"></ion-datetime>
+            </ng-template>
+          </ion-modal>
+        </ion-col>
+
+        <ion-col size-sm="3">
+          <ion-list>
+            <ion-item>
+              <ion-select expand="block" interface="popover" placeholder="Seleccione el origen"
+                formControlName="origen">
+                <ion-select-option *ngFor="let dato of origenes.items"
+                  value="{{this.dato.id}}">{{this.dato.origen}}</ion-select-option>
+              </ion-select>
+            </ion-item>
+          </ion-list>
+        </ion-col>
+
+        <ion-col size-sm="3">
+          <ion-list>
+            <ion-item>
+              <ion-select expand="block" interface="popover" placeholder="Seleccione la campaña"
+                formControlName="campana">
+                <ion-select-option *ngFor="let dato of campanas.items"
+                  value="{{this.dato.id}}">{{this.dato.campana}}</ion-select-option>
+              </ion-select>
+            </ion-item>
+          </ion-list>
+        </ion-col>
+
+        <ion-col size-sm="3">
+          <ion-button (click)="enviar()" >Consultar</ion-button>
+        </ion-col>
+
+      </ion-row>
+    </ion-grid>
+  </form>
+
+  <ion-button expand="block" (click)="masivos()" *ngIf="validate">Enviar masivos</ion-button>
+
+  <ion-loading [isOpen]="isLoading" message="Generando Excel...Porfavor NO REFRESQUE la pagina, esto puede llevar segundos" spinner="crescent">
+    <div *ngIf="isLoading">
+      <ion-progress-bar [value]="progress"></ion-progress-bar>
+    </div>
+  </ion-loading>
+</ion-content>

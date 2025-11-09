@@ -1,0 +1,19 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Cargues masivos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-button expand="block" (click)="navigateToCargueVehiculos('cargue-vehiculos')"> Cargue de vehiculos (Cliente nuevo) </ion-button>
+  <ion-button expand="block" (click)="navigateToCargueVehiculos('cargue-marketing')"> Cargue con gestion (Marketing) </ion-button>
+  <ion-button expand="block" (click)="navigateToCargueVehiculos('cargar-contactos')"> Cargue recuperacion de contacto </ion-button>
+  <ion-button expand="block" (click)="navigateToCargueVehiculos('cargue-campana')"> Cargue cambios de campaña </ion-button>
+  <ion-button expand="block" (click)="navigateToCargueVehiculos('actualizacion-vehiculos')"> Cargue actualizacion datos de vehiculos </ion-button>
+  <ion-button expand="block" (click)="navigateToCargueVehiculos('actualizacion-clientes')"> Cargue actualizacion datos de clientes </ion-button>
+  <ion-button expand="block" (click)="navigateToCargueVehiculos('cargue-resultados')"> Cargue actualizacion resultados </ion-button>
+  <ion-button expand="block" (click)="navigateToCargueVehiculos('cargue-tipos')"> Cargue actualizacion tipos </ion-button>
+</ion-content>

@@ -1,0 +1,180 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Consultas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content [fullscreen]="true">
+  <form [formGroup]="consulta">
+
+    <ion-item>
+      <ion-label>Base</ion-label>
+      <ion-list>
+        <ion-item>
+          <ion-select interface="popover" placeholder="Seleccione la base" formControlName="base">
+            <ion-select-option value="1">Vehiculos comercial</ion-select-option>
+            <ion-select-option value="2">Gestiones</ion-select-option>
+            <!-- <ion-select-option value="3">Seguros</ion-select-option> -->
+            <ion-select-option value="4" *ngIf="perfil<4">Contactos</ion-select-option>
+            <ion-select-option value="5" *ngIf="perfil<4 || perfil == 9">Renovacion</ion-select-option>
+            <ion-select-option value="6" *ngIf="perfil<4">PQRS</ion-select-option>
+            <ion-select-option value="7" *ngIf="perfil<4">Chatbot</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-list>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Fecha inicio</ion-label>
+      <input type="date" formControlName="fechaInicio">
+      <!-- <ion-datetime-button datetime="inicio"></ion-datetime-button>
+      <ion-modal [keepContentsMounted]="true">
+        <ng-template>
+          <ion-datetime id="inicio" formControlName="fechaInicio"></ion-datetime>
+        </ng-template>
+      </ion-modal> -->
+      <ion-label></ion-label>
+      <ion-label>Fecha fin</ion-label>
+      <input type="date" formControlName="fechaFin">
+      <!-- <ion-datetime-button datetime="fin"></ion-datetime-button>
+      <ion-modal [keepContentsMounted]="true">
+        <ng-template>
+          <ion-datetime id="fin" formControlName="fechaFin"></ion-datetime>
+        </ng-template>
+      </ion-modal> -->
+    </ion-item>
+
+    <ion-button expand="block" (click)="exportToExcel()">Descargar</ion-button>
+  </form>
+
+  <!-- <div style="display: none;"  *ngIf="consulta.value.base=='1'">
+    <table id="season-tble">
+      <tr>
+        <td>Placa</td>
+        <td>Campaña</td>
+        <td>Fecha de vencimiento</td>
+        <td>Asesor</td>
+        <td>Ultima Gestion</td>
+        <td>Fecha Gestion</td>
+        <td>Resultado</td>
+        <td>Acompañamiento</td>
+        <td>Canal</td>
+        <td>Servicio</td>
+        <td>Vehiculo</td>
+        <td>Sede</td>
+        <td>Prueba</td>
+        <td>Origen</td>
+      </tr>
+      <tr *ngFor=" let data of datos.items">
+        <td>{{data.placa}}</td>
+        <td>{{data.campana}}</td>
+        <td>{{data.fecha_vrtm}}</td>
+        <td>{{data.asesor}}</td>
+        <td>{{data.accion}}</td>
+        <td>{{data.fecha_gestion}}</td>
+        <td>{{data.resultado}}</td>
+        <td>{{data.acompanamiento}}</td>
+        <td>{{data.canal}}</td>
+        <td>{{data.tipo_servicio}}</td>
+        <td>{{data.tipo_vehiculo}}</td>
+        <td>{{data.sede}}</td>
+        <td>{{data.origen}}</td>
+      </tr>
+    </table>
+  </div>
+
+  <div style="display: none;"  *ngIf="consulta.value.base=='2'">
+    <table id="season-tble">
+      <tr>
+        <td>Placa</td>
+        <td>Fecha gestion</td>
+        <td>Fecha negociacion</td>
+        <td>Asesor</td>
+        <td>Acompañamiento</td>
+        <td>Canal</td>
+        <td>Tipo de revision</td>
+        <td>Resultado</td>
+        <td>Accion</td>
+        <td>Tipo accion</td>
+        <td>Observacion</td>
+        <td>Valor</td>
+      </tr>
+      <tr *ngFor=" let data of datos.items">
+        <td>{{data.vehiculo}}</td>
+        <td>{{data.fecha_gestion}}</td>
+        <td>{{data.fecha_negociacion}}</td>
+        <td>{{data.asesor}}</td>
+        <td>{{data.acompanamiento}}</td>
+        <td>{{data.canal}}</td>
+        <td>{{data.tipo_revision}}</td>
+        <td>{{data.resultado}}</td>
+        <td>{{data.accion}}</td>
+        <td>{{data.tipo}}</td>
+        <td>{{data.observacion}}</td>
+        <td>{{data.valor}}</td>
+      </tr>
+    </table>
+  </div>
+
+  <div style="display: none;"  *ngIf="consulta.value.base=='3'">
+    <table id="season-tble">
+      <tr>
+        <td>Placa</td>
+        <td>Sede</td>
+        <td>Fecha de revision</td>
+        <td>Asesor</td>
+        <td>Ultima Gestion</td>
+        <td>Fecha de gestion</td>
+        <td>Servicio</td>
+        <td>Vehiculo</td>
+      </tr>
+      <tr *ngFor=" let data of datos.items">
+        <td>{{data.placa}}</td>
+        <td>{{data.sede}}</td>
+        <td>{{data.fecha_revi}}</td>
+        <td>{{data.asesor}}</td>
+        <td>{{data.accion}}</td>
+        <td>{{data.fecha_revi}}</td>
+        <td>{{data.tipo_servicio}}</td>
+        <td>{{data.tipo_vehiculo}}</td>
+      </tr>
+    </table>
+  </div> 
+  
+  <div style="display: none;"  *ngIf="consulta.value.base=='4'">
+    <table id="season-tble">
+      <tr>
+        <td>Placa</td>
+        <td>Asesor</td>
+        <td>Celular 1</td>
+        <td>Celular 2</td>
+        <td>Fecha de vencimiento</td>
+        <td>Sede</td>
+        <td>Codigo</td>
+        <td>Nombre cliente</td>
+        <td>Email</td>
+      </tr>
+      <tr *ngFor=" let data of datos.items">
+        <td>{{data.vehiculo}}</td>
+        <td>{{data.asesor}}</td>
+        <td>{{data.celular1}}</td>
+        <td>{{data.celular2}}</td>
+        <td>{{data.fecha_vrtm}}</td>
+        <td>{{data.sede}}</td>
+        <td>{{data.codigo}}</td>
+        <td>{{data.nombre}}</td>
+        <td>{{data.email}}</td>
+      </tr>
+    </table>
+  </div>  -->
+
+  <ion-loading [isOpen]="isLoading" message="Generando Excel...Porfavor NO REFRESQUE la pagina, esto puede llevar segundos" spinner="crescent">
+    <div *ngIf="isLoading">
+      <ion-progress-bar [value]="progress"></ion-progress-bar>
+    </div>
+  </ion-loading>
+</ion-content>

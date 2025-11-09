@@ -1,0 +1,111 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Asignar vehiculos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <form [formGroup]="asignar">
+
+    <ion-item>
+      <ion-label position="floating">Placa</ion-label>
+      <ion-input formControlName="placa"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Acompañamientos</ion-label>
+      <ion-list>
+        <ion-item>
+          <ion-select expand="block" placeholder="Seleccione el acompañamiento"  formControlName="acompanamiento" >
+            <ion-select-option *ngFor="let dato of acompanamiento.items" value="{{this.dato.id}}">{{this.dato.acompanamiento}}</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-list>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Asesor actual</ion-label>
+      <ion-list>
+        <ion-item>
+          <ion-select expand="block" placeholder="Seleccione el asesor"  formControlName="asesor">
+            <ion-select-option *ngFor="let dato of asesores.items" value="{{this.dato.user_Name}}">{{this.dato.asesor}}</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-list>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Fecha inicio</ion-label>
+      <!-- <ion-datetime-button datetime="inicio"></ion-datetime-button>
+      <ion-modal [keepContentsMounted]="true">
+        <ng-template>
+          <ion-datetime presentation="date" id="inicio" formControlName="fechaIni"></ion-datetime>
+        </ng-template>
+      </ion-modal> -->
+      <input type="date" formControlName="fechaIni">
+      <ion-label></ion-label>
+      <ion-label>Fecha fin</ion-label>
+      <!-- <ion-datetime-button datetime="fin"></ion-datetime-button>
+      <ion-modal [keepContentsMounted]="true">
+        <ng-template>
+          <ion-datetime presentation="date" id="fin" formControlName="fechaFin"></ion-datetime>
+        </ng-template>
+      </ion-modal> -->
+      <input type="date" formControlName="fechaFin">
+    </ion-item>
+
+    <!-- <br><div align="center">
+      <table border="1">
+        <tr>
+          <td WIDTH="100">Fecha</td>
+          <td WIDTH="100">Vehiculos</td>
+        </tr>
+        <tr *ngFor=" let data of dias.items">
+          <td>{{data.fecha_vrtm}}</td>
+          <td>{{data.vehiculos}}</td>
+        </tr>
+      </table>
+    </div><br> -->
+
+    <ion-item>
+      <ion-label>Asesor nuevo</ion-label>
+      <ion-list>
+        <ion-item>
+          <ion-select expand="block" placeholder="Seleccione el asesor"  formControlName="asesornuevo" [multiple]="true">
+            <ion-select-option *ngFor="let dato of asesores.items" value="{{this.dato.user_Name}}">{{this.dato.asesor}}</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-list>
+    </ion-item>
+
+    <!-- <ion-item>
+      <ion-label position="floating">Registros a asignar</ion-label>
+      <ion-input formControlName="limite"></ion-input>
+    </ion-item> -->
+
+    <ion-item>
+      <ion-label>Cargar asignaciones (Archivo CSV)</ion-label>
+      <input type="file" accept="application/csv" (change)="capturarFile($event)">
+    </ion-item>
+
+    <ion-button expand="block" (click)="enviar()">Asignar</ion-button>
+  </form>
+    
+    <ion-button expand="block" (click)="distribucion()">Ver distribucion</ion-button>
+
+    <ion-grid *ngIf="base[0]!=null">
+      <ion-row *ngFor=" let data of base">
+        <ion-col size="8" size-sm="4"> Asesor: {{data.asesor}} </ion-col>
+        <ion-col size="8" size-sm="4"> Liviano: {{data.liviano | number }} </ion-col>
+        <ion-col size="8" size-sm="4"> Moto: {{data.moto | number }} </ion-col>
+        <ion-col size="8" size-sm="4"> Taxi: {{data.taxi | number }} </ion-col>
+        <ion-col size="8" size-sm="4"> Pesado: {{data.pesado | number }} </ion-col>
+        <ion-col size="8" size-sm="4"> Total: {{data.total | number }} </ion-col>
+      </ion-row>
+    </ion-grid>
+
+  <!-- <ion-button expand="block" (click)="asignacion()">Asignar</ion-button> -->
+</ion-content>

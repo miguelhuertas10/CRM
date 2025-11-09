@@ -1,0 +1,442 @@
+ion-col {
+    background-color: #ffffff;
+    color: rgb(0, 0, 0);
+    text-align: center;
+  }
+
+  ion-row {
+    border: solid 1px rgb(0, 0, 0);
+  }
+
+//ESTILOS PARA WHATSAPP
+
+.whatsapp-modal {
+  --height: 100%;
+  --width: 100%;
+  --border-radius: 0;
+}
+
+.chat-content {
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+  height: 100%;
+}
+
+// .chat-area {
+//   height: 80%;
+//   display: flex;
+//   flex-direction: column;
+// }
+
+.sidebar {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-area {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden;
+}
+
+.messages {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background-color: #ece5dd;
+}
+
+.message {
+    max-width: 30%;
+    padding: 8px 12px;
+    border-radius: 10px;
+    position: relative;
+    display: inline-block;
+    word-break: break-word;
+}
+
+@media(max-width: 1000px) {
+    .message {
+        max-width: 70%;
+    }
+}
+
+.message.left {
+    align-self: flex-start;
+    background-color: transparent;
+}
+
+.message.left .bubble {
+    background-color: #ffffff;
+}
+
+.message.right {
+    align-self: flex-end;
+    background-color: transparent;
+}
+
+.bubble {
+    background-color: #dcf8c6;
+    border-radius: 8px;
+    padding: 6px 10px 6px 10px;
+    position: relative;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+.text {
+    white-space: pre-line;
+}
+
+.meta {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 4px;
+    font-size: 0.68rem;
+    color: #777;
+    gap: 3px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+.check-icon {
+    font-size: 14px;
+    vertical-align: middle;
+    margin-left: 2px;
+    color: #888;
+}
+
+.check-icon.read {
+    color: #34b7f1;
+}
+
+.check-icon.error-icon {
+    color: #ff3b30;
+    font-size: 25px;
+    margin-left: 7px;
+    animation: shake 0.8s infinite;
+}
+
+.error-retry {
+    color: #ff3b30;
+    font-size: 0.7rem;
+    font-weight: bold;
+    margin-left: 4px;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+@keyframes shake {
+    0% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-1px);
+    }
+
+    50% {
+        transform: translateX(1px);
+    }
+
+    75% {
+        transform: translateX(-1px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulseError {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.6;
+        transform: scale(1.1);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(2px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.input-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    gap: 10px;
+    background: #f0f2f5;
+    border-top: 1px solid #ccc;
+}
+
+.emoji-button,
+.send-button {
+    color: #888;
+    font-size: 22px;
+}
+
+.emoji-button ion-icon,
+.send-button ion-icon {
+    font-size: 22px;
+}
+
+.message-input {
+    flex: 1;
+    --background: #fff;
+    --border-radius: 20px;
+    --padding-start: 14px;
+    --padding-end: 14px;
+    --padding-top: 8px;
+    --padding-bottom: 8px;
+    font-size: 0.95rem;
+    --placeholder-color: #999;
+}
+
+.chat-top-bar {
+    width: 100%;
+    height: 60px;
+    background-color: #f0f2f5;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    border-bottom: 1px solid #ccc;
+    position: sticky;
+    /* se mantiene visible arriba */
+    top: 0;
+    left: 0;
+    z-index: 10;
+    box-sizing: border-box;
+}
+
+.contact-avatar {
+    width: 40px;
+    height: 40px;
+    margin-right: 12px;
+}
+
+.contact-name {
+    font-size: 1rem;
+    color: #000;
+}
+
+.mensaje-chat {
+    white-space: pre;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+    max-width: 100%;
+}
+
+emoji-picker {
+    width: 100%;
+    height: 350px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.emoji-container {
+    position: absolute;
+    bottom: 60px;
+    left: 20px;
+    z-index: 999;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 767px) {
+    .emoji-container {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 50%;
+        max-height: 300px;
+        width: 100%;
+        border-radius: 12px 12px 0 0;
+        padding: 5px;
+        box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.2);
+        background-color: white;
+        z-index: 999;
+    }
+}
+
+.floating-date {
+    position: relative;
+    top: 10px;
+    background-color: #e4e6eb;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 11px;
+    text-align: center;
+    margin: 20px auto;
+    width: fit-content;
+    z-index: 10;
+}
+
+.spinner-cargando-mensajes {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    width: 40px;
+    height: 30px;
+}
+
+.spinner-cargando-chats {
+    position: absolute;
+    top: 120px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    width: 40px;
+    height: 30px;
+}
+
+.bubble .media-image {
+    width: 100%;      /* ocupa todo el ancho de la burbuja */
+    height: 100%;     /* ocupa todo el alto de la burbuja */
+    max-width: 100%; /* límite de ancho */
+    max-height: 100%;
+    border-radius: 10px;
+    margin: 4px 0;
+    object-fit: cover;
+}
+
+//INDICADOR DE MENSAJES NO LEIDOS
+.badge-indicador {
+  position: absolute;
+  top: 2px;   // lo ajustas según se vea mejor
+  font-size: 15px;
+  border-radius: 40%;
+  padding: 2px 6px;
+}
+
+/* ===== MODO OSCURO - AGREGAR AL FINAL DEL CSS EXISTENTE ===== */
+@media (prefers-color-scheme: dark) {
+
+    /* Área de mensajes */
+    .messages {
+        background-color: var(--ion-color-step-50);
+    }
+
+    /* Burbujas de mensajes recibidos */
+    .message.left .bubble {
+        background-color: var(--ion-color-step-150);
+        color: var(--ion-text-color);
+        border: 1px solid var(--ion-color-step-200);
+    }
+
+    /* Burbujas de mensajes enviados */
+    .message.right .bubble {
+        background-color: #056162;
+        color: #fff;
+    }
+
+    /* Meta información (hora y checks) */
+    .meta {
+        color: var(--ion-color-medium);
+    }
+
+    /* Iconos de check */
+    .check-icon {
+        color: var(--ion-color-medium);
+    }
+
+    .check-icon.read {
+        color: var(--ion-color-secondary);
+    }
+
+    /* Barra de input */
+    .input-bar {
+        background: var(--ion-color-step-100);
+        border-top: 1px solid var(--ion-color-step-200);
+    }
+
+    /* Botones de emoji y enviar */
+    .emoji-button,
+    .send-button {
+        color: var(--ion-color-medium);
+    }
+
+    /* Input de mensaje */
+    .message-input {
+        --background: var(--ion-color-step-150);
+        --color: var(--ion-text-color);
+        --placeholder-color: var(--ion-color-medium);
+    }
+
+    /* Encabezado del chat */
+    .chat-top-bar {
+        background-color: var(--ion-color-step-100);
+        border-bottom: 1px solid var(--ion-color-step-200);
+    }
+
+    .contact-name {
+        color: var(--ion-text-color);
+    }
+
+    /* Lista de chats */
+    .mensaje-chat {
+        color: var(--ion-color-medium);
+    }
+
+    /* Fecha flotante */
+    .floating-date {
+        background-color: var(--ion-color-step-200);
+        color: var(--ion-text-color);
+        border: 1px solid var(--ion-color-step-300);
+    }
+
+    /* Contenedor de emojis */
+    .emoji-container {
+        background-color: var(--ion-color-step-100);
+        border: 1px solid var(--ion-color-step-200);
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    emoji-picker {
+        border: 1px solid var(--ion-color-step-200);
+    }
+
+    /* Ajuste móvil para emoji container */
+    @media (max-width: 767px) {
+        .emoji-container {
+            box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.4);
+            background-color: var(--ion-color-step-100);
+            border: 1px solid var(--ion-color-step-200);
+        }
+    }
+}

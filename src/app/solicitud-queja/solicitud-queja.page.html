@@ -1,0 +1,460 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="danger">
+    <div align="center">
+      <img src="../assets/Logof.png">
+    </div>
+    <ion-title align="center">Formulario PQRS</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed"
+    (ionRefresh)="handleRefresh($event)"><!--Refrescar la página cuando el usuario desplaza la pagina de arriba hacia abajo (ratón de mouse o el dedo)-->
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">formulario</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <form [formGroup]="form">
+    <ion-item>
+      <!-- <ion-label>RECURSO A INTERPONER</ion-label> <br> -->
+      <ion-list>
+        <ion-item>
+          <ion-select expand="block" interface="popover" placeholder="RECURSO A INTERPONER" formControlName="recurso">
+            <ion-select-option *ngFor="let dato of recursos"
+              value="{{this.dato.id}}">{{this.dato.recurso}}</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-list>
+    </ion-item>
+    <ion-item>
+      <!-- <ion-label>SEDE EN LA CUAL REALIZA EL PROCESO DE LA REVISION TECNICO MECANICA</ion-label> -->
+      <ion-list>
+        <ion-item>
+          <ion-select expand="block" interface="popover"
+            placeholder="SEDE EN LA CUAL REALIZA EL PROCESO DE LA REVISION TECNICO MECANICA" formControlName="sede">
+            <ion-select-option *ngFor="let dato of sedes.items"
+              value="{{this.dato.id}}">{{this.dato.sede}}</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-list>
+    </ion-item>
+    <ion-item>
+      <ion-input label="NOMBRE DEL SOLICITANTE" labelPlacement="floating" formControlName="nombre"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-input label="DOCUMENTO DE IDENTIDAD" labelPlacement="floating" formControlName="documento"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-input label="CORREO ELECTRONICO" type="email" ngModel email labelPlacement="floating"
+        formControlName="email"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-input label="TELEFONO PRINCIPAL" labelPlacement="floating" type="number"
+        formControlName="celular"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-input label="TELEFONO SECUNDARIO" labelPlacement="floating" type="number"
+        formControlName="telefono"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-input label="DIRECCION" labelPlacement="floating" formControlName="direccion"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-input label="PLACA" labelPlacement="floating" formControlName="placa"></ion-input>
+    </ion-item>
+    <ion-item>
+      <!-- <ion-label>CLASIFICACION DE LA QUEJA O APELACIÓN</ion-label> -->
+      <ion-list>
+        <ion-item>
+          <ion-select [multiple]="true" expand="block" placeholder="CLASIFICACION DE LA QUEJA O APELACIÓN"
+            formControlName="clasificacion">
+            <ion-select-option *ngFor="let dato of clasificacion"
+              value="{{this.dato.id}}">{{this.dato.clasificacion}}</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-list>
+    </ion-item>
+    <ion-item>
+      <ion-textarea [autoGrow]="true" label="DESCRIPCIÓN DE LA QUEJA O APELACION" labelPlacement="floating"
+        formControlName="descripcion"></ion-textarea>
+    </ion-item>
+    <ion-item>
+      <ion-input type="File" formControlName="filename" (change)="capturar($event)"> ANEXOS </ion-input>
+    </ion-item>
+    <ion-progress-bar *ngIf="progress" type="indeterminate"></ion-progress-bar>
+    <ion-item>
+      En cumplimiento a las disposiciones legales expuestas en la ley 1581 de 2012, sus datos obtenidos en el presente
+      formulario serán tratados bajo los criterios de confidencialidad, registro en las bases de datos de conformidad a
+      la política de protección de datos personales del Centro de Diagnostico Automotor para fines exclusivo de solución
+      de la queja, reclamo, sugerencia y/o apelación, por lo tanto, usted autoriza para el correcto tratamiento.
+      <ion-list>
+        <ion-checkbox color="danger" formControlName="autorizacion"></ion-checkbox>
+      </ion-list>
+    </ion-item>
+    <ion-item>
+      <ion-button (click)="clear()" color="danger">Borrar</ion-button>
+      <signature-pad #signature (drawEnd)="drawComplete($event)"></signature-pad>
+    </ion-item>
+    <ion-item>
+      <ion-text>Con el fin de garantizarle una pronta respuesta, se enviara via E-mail el acuse de recibido</ion-text>
+    </ion-item>
+    <ion-button (click)="showLoading()" [disabled]="form.invalid" expand="block" (click)="enviar()"
+      color="danger">Enviar formulario</ion-button>
+    <!-- <ion-button expand="block" (click)="enviar()" >Enviar formulario</ion-button> -->
+    <br>
+
+    <div id="pdfTable" *ngIf="mostrarPDF">
+      <br>
+      <table align="center" border="1">
+        <tr>
+          <td WIDTH="200" rowspan="4" align="center"> <img src="../assets/Logof.png" height="100"> </td>
+          <td style="font-size: 15px;" WIDTH="500" rowspan="4" align="center"><b>FORMATO QUEJAS, RECLAMOS Y
+              APELACIONES</b></td>
+        </tr>
+        <tr>
+          <td WIDTH="100" align="center">Código: INS-F-005</td>
+        </tr>
+        <tr>
+          <td align="center">Versión: 05</td>
+        </tr>
+        <tr>
+          <td align="center">Fecha: 2024/07/09</td>
+        </tr>
+      </table>
+      <br>
+
+      <table align="center" border="1">
+        <tr>
+          <td WIDTH="200" align="center"><b>CONSECUTIVO:</b></td>
+          <td WIDTH="200" align="center">{{concecutivo[0].id}} </td>
+          <td rowspan="4" WIDTH="200" align="center"><b>RECURSO A INTERPONER (tenga en cuenta la definición de queja y
+              apelación)</b></td>
+          <td WIDTH="200" align="center"><b>QUEJA</b><ion-icon *ngIf="form.value.recurso=='1'" color="danger"
+              name="close-outline"></ion-icon></td>
+        </tr>
+        <tr>
+          <td align="center"><b>FECHA:</b></td>
+          <td align="center">{{ form.value.fecha | date:"dd 'de' MMMM 'de' yyyy" }}</td>
+          <td align="center"><b>PETICIÓN</b><ion-icon *ngIf="form.value.recurso=='2'" color="danger"
+              name="close-outline"></ion-icon></td>
+        </tr>
+        <tr>
+          <td align="center"><b>HORA:</b></td>
+          <td align="center">{{form.value.fecha | date:'h:mm a' }}</td>
+          <td align="center"><b>SUGERENCIA</b><ion-icon *ngIf="form.value.recurso=='3'" color="danger"
+              name="close-outline"></ion-icon></td>
+        </tr>
+        <tr>
+          <td align="center"></td>
+          <td align="center"> </td>
+          <td align="center"><b>APELACION</b><ion-icon *ngIf="form.value.recurso=='4'" color="danger"
+              name="close-outline"></ion-icon></td>
+        </tr>
+      </table>
+
+      <table align="center" border="1">
+        <tr style="background-color: #E5E8E8;">
+          <td WIDTH="800" colspan="4" align="center"><b>1. DATOS DEL RECEPTOR DE LA QUEJA O APELACION</b></td>
+        </tr>
+        <tr>
+          <td rowspan="4" WIDTH="200" align="center"><b>ÁREA ENCARGADA</b></td>
+          <td rowspan="4" WIDTH="200" align="center">CALIDAD - JURÍDICA</td>
+          <td colspan="2" WIDTH="200" align="center"><b>MEDIO:</b></td>
+        </tr>
+        <tr>
+          <td style="font-size: 10px;" align="center">Teléfono</td>
+          <td style="font-size: 10px;" align="center">Correo Postal</td>
+        </tr>
+        <tr>
+          <td style="font-size: 10px;" align="center">Correo Electrónico</td>
+          <td style="font-size: 10px;" rowspan="2" align="center">Otro: ¿Cuál?</td>
+        </tr>
+        <tr>
+          <td style="font-size: 10px;" align="center">En persona</td>
+          <td align="center"></td>
+        </tr>
+      </table>
+
+      <table align="center" border="1">
+        <tr style="background-color: #E5E8E8;">
+          <td WIDTH="800" colspan="6" align="center"><b>2. DATOS DEL RECLAMANTE</b></td>
+        </tr>
+        <tr>
+          <td WIDTH="133" align="center"><b>Nombre:</b></td>
+          <td WIDTH="133" align="center">{{form.value.nombre}} </td>
+          <td WIDTH="133" align="center"><b>DOCUMENTO DE IDENTIDAD:</b></td>
+          <td colspan="3" WIDTH="133" align="center">{{form.value.documento}} </td>
+        </tr>
+        <tr>
+          <td align="center"><b>E-mail:</b></td>
+          <td align="center">{{form.value.email}} </td>
+          <td align="center"><b>TELÉFONO</b></td>
+          <td align="center">{{form.value.telefono}} </td>
+          <td align="center"><b>CELULAR</b></td>
+          <td align="center">{{form.value.celular}}</td>
+        </tr>
+        <tr>
+          <td align="center"><b>DIRECCION:</b></td>
+          <td align="center">{{form.value.direccion}}</td>
+          <td align="center"><b>PLACA</b></td>
+          {{form.value.placa}}
+        </tr>
+      </table>
+      <table align="center" border="1">
+        <tr style="background-color: #E5E8E8;">
+          <td WIDTH="800" colspan="6" align="center"><b>3. DESCRIPCIÓN DE LA QUEJA O APELACION</b></td>
+        </tr>
+        <tr>
+          <td WIDTH="800" colspan="6" align="left"><b>CLASIFICACION DE LA QUEJA O APELACIÓN</b></td>
+        </tr>
+        <tr>
+          <td>
+            <table>
+              <tr>
+                <td style="font-size: 10px;" WIDTH="400" align="left">1. Servicio no prestado/ o prestado parcialmente
+                  <div style="float: right;" *ngFor="let dato of form.value.clasificacion">
+                    <ion-icon style="font-size: 10px;" *ngIf="dato=='1'" color="danger" name="close-outline"></ion-icon>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td style="font-size: 10px;" align="left">2. Duración Del proceso de inspección excesivo. (tome como
+                  marco de
+                  referencia una duración de 50 minutos)
+                  <div style="float: right;" *ngFor="let dato of form.value.clasificacion">
+                    <ion-icon style="font-size: 10px;" *ngIf="dato=='2'" color="danger" name="close-outline"></ion-icon>
+                  </div>
+                </td>
+                <td align="center"></td>
+              </tr>
+              <tr>
+                <td style="font-size: 10px;" align="left">3. Condiciones físicas inadecuadas (planta física)
+                  <div style="float: right;" *ngFor="let dato of form.value.clasificacion">
+                    <ion-icon style="font-size: 10px;" *ngIf="dato=='3'" color="danger" name="close-outline"></ion-icon>
+                  </div>
+                </td>
+                <td align="center"></td>
+              </tr>
+              <tr>
+                <td style="font-size: 10px;" align="left">4. Atención al cliente deficiente
+                  <div style="float: right;" *ngFor="let dato of form.value.clasificacion">
+                    <ion-icon style="font-size: 10px;" *ngIf="dato=='4'" color="danger" name="close-outline"></ion-icon>
+                  </div>
+                </td>
+                <td align="center"></td>
+              </tr>
+              <tr>
+                <td style="font-size: 10px;" align="left">5. Mal procesamiento de la información (datos personales
+                  incorrectos)
+                  <div style="float: right;" *ngFor="let dato of form.value.clasificacion">
+                    <ion-icon style="font-size: 10px;" *ngIf="dato=='5'" color="danger" name="close-outline"></ion-icon>
+                  </div>
+                </td>
+                <td align="center"></td>
+              </tr>
+              <tr>
+                <td style="font-size: 10px;" align="left">6. Tiempo excesivo de cargue de la información
+                  <div style="float: right;" *ngFor="let dato of form.value.clasificacion">
+                    <ion-icon style="font-size: 10px;" *ngIf="dato=='6'" color="danger" name="close-outline"></ion-icon>
+                  </div>
+                </td>
+                <td align="center"></td>
+              </tr>
+              <tr>
+                <td style="font-size: 10px;" align="left">7. Poca orientación durante la prestación del servicio
+                  <div style="float: right;" *ngFor="let dato of form.value.clasificacion">
+                    <ion-icon style="font-size: 10px;" *ngIf="dato=='7'" color="danger" name="close-outline"></ion-icon>
+                  </div>
+                </td>
+                <td align="center"></td>
+              </tr>
+            </table>
+          </td>
+
+          <td style="align-content: baseline;" WIDTH="400"><b>DESCRIPCION GENERAL:</b>
+            <br>
+            {{form.value.descripcion}}
+          </td>
+        </tr>
+
+      </table>
+      <table align="center" border="1">
+        <tr>
+          <td style="font-size: 10px;" WIDTH="400" align="left">Que es una Queja: Expresión de insatisfacción, diferente
+            de la apelación, presentada por una persona u organización a un organismo de inspección, relacionada con las
+            actividades de dicho organismo, para la que se espera una respuesta.
+            Que es una Apelación: Solicitud del proveedor (cliente) del ítem de inspección (vehículo) al organismo de
+            inspección (CDA) de reconsiderar la decisión que tomó en relación con dicho ítem.</td>
+          <td style="align-content: start;" WIDTH="400" align="center">
+            <b>Firma del Reclamante:</b> <br>
+            <img [src]="firm" height="80">
+          </td>
+        </tr>
+      </table>
+      <table align="center" border="1">
+        <tr style="background-color: #E5E8E8;">
+          <td WIDTH="800" colspan="6" align="center"><b>4. EVALUACION DE LA QUEJA O APELACIÓN</b></td>
+        </tr>
+        <tr>
+          <td style="font-size: 10px;" WIDTH="400" align="left">Procedente
+            <hr> Improcedente
+          </td>
+          <td WIDTH="400" align="left">Razón:</td>
+        </tr>
+        <tr>
+          <table align="center" border="1">
+            <tr>
+              <td WIDTH="100" align="left"></td>
+              <td WIDTH="100" align="left">Bajo</td>
+              <td WIDTH="100" align="left">Medio</td>
+              <td WIDTH="100" align="left">Alto</td>
+            </tr>
+            <tr>
+              <td style="font-size: 10px;" align="center">Severidad</td>
+              <td align="center"></td>
+              <td align="center"></td>
+              <td align="center"></td>
+            </tr>
+            <tr>
+              <td style="font-size: 10px;" align="center">Complejidad</td>
+              <td align="center"></td>
+              <td align="center"></td>
+              <td align="center"></td>
+            </tr>
+            <tr>
+              <td style="font-size: 10px;" align="center">Impacto</td>
+              <td align="center"></td>
+              <td align="center"></td>
+              <td align="center"></td>
+            </tr>
+          </table>
+          <td WIDTH="400" align="left">INFORMACIÓN ADICIONAL:</td>
+        </tr>
+        <tr>
+          <td colspan="4" align="left">SOLUCION INMEDIATA • CUAL?
+            <hr>
+          </td>
+        </tr>
+        <tr>
+          <td align="left" colspan="2">
+            <table>
+              <tr>
+                <td width="390" align="left">SOLICITUD DE ACCIÓN CORRECTIVA</td>
+                <td align="left" style="border-left: 1px solid black;"></td>
+                <td align="left" style="border-left: 1px solid black;">NÚMERO DE ACCIÓN CORRECTIVA Y/O PREVENTIVA</td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td align="left">FECHA DE SOLUCION DE LA QUEJA O APELACIÓN</td>
+          <td align="left"></td>
+        </tr>
+        <tr>
+          <td colspan="4" align="left">MANERA DE SOLUCION:
+            <hr>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="4" style="font-size: 10px;" align="left">Los datos obtenidos por el cliente deben tratarse como
+            información confidencial. Dicha información se recibirá y custodiara como parte de los registros del CDA, la
+            ley 1581 establece <b>“Por la cual se dictan disposiciones generales para la protección de datos
+              personales”.</b></td>
+        </tr>
+        <tr>
+          <td align="left">RESPONSABLE DE LA SOLUCION</td>
+          <td align="left"></td>
+        </tr>
+      </table>
+      <table align="center" border="1">
+        <tr style="background-color: #E5E8E8;">
+          <td WIDTH="800" colspan="6" align="center"><b>5. SEGUIMIENTO DE LA QUEJA O APELACIÓN:
+              calidad&commat;diagnostiya.com - auxiliarcalidaddgya&commat;gmail.com -
+              coordinadorjuridico&commat;diagnostiya.com</b></td>
+        </tr>
+        <tr>
+          <td WIDTH="100" align="center"><b>ACCIÓN</b></td>
+          <td WIDTH="100" align="center"><b>FECHA</b></td>
+          <td WIDTH="100" align="center"><b>REALIZADO POR</b></td>
+          <td WIDTH="100" align="center"><b>OBSERVACIONES</b></td>
+        </tr>
+        <tr>
+          <td style="font-size: 10px;" align="center">Recepción de la Queja o apelación</td>
+          <td align="center"></td>
+          <td align="center"></td>
+          <td align="center"></td>
+        </tr>
+        <tr>
+          <td style="font-size: 10px;" align="center">Evaluación de la Queja o apelación</td>
+          <td align="center"></td>
+          <td align="center"></td>
+          <td align="center"></td>
+        </tr>
+        <tr>
+          <td style="font-size: 10px;" align="center">Solución de la Queja o apelación</td>
+          <td align="center"></td>
+          <td align="center"></td>
+          <td align="center"></td>
+        </tr>
+        <tr>
+          <td style="font-size: 10px;" align="center">Información al Reclamante (Si Aplica)</td>
+          <td align="center"></td>
+          <td align="center"></td>
+          <td align="center"></td>
+        </tr>
+      </table>
+
+      <br>
+
+      <table align="center" border="1">
+        <tr style="background-color: gray;">
+          <td WIDTH="800" colspan="4" align="center"><b>ACUSO RECIBO QUEJAS O APELACIONES</b></td>
+        </tr>
+        <tr>
+          <td WIDTH="200" align="center"><b>Fecha:</b></td>
+          <td WIDTH="200" align="center"></td>
+          <td WIDTH="200" align="center"><b>Placa:</b></td>
+          <td WIDTH="200" align="center"></td>
+        </tr>
+        <tr>
+          <td align="center"><b>Nombre:</b></td>
+          <td align="center"></td>
+          <td align="center"><b>Teléfono:</b></td>
+          <td align="center"> </td>
+        </tr>
+        <tr>
+          <td align="center"><b>Dirección:</b></td>
+          <td align="center"></td>
+          <td align="center"><b>Correo:</b></td>
+          <td align="center"> </td>
+        </tr>
+        <tr>
+          <td align="left" colspan="4">
+            <table>
+              <tr>
+                <td WIDTH="200" align="center" style="background-color: gray;">Queja</td>
+                <td WIDTH="50" align="center" style="border-left: 1px solid black;"></td>
+                <td WIDTH="100" align="center" style="background-color: gray;">Apelación</td>
+                <td WIDTH="50" align="center" style="border-left: 1px solid black;"></td>
+                <td WIDTH="200" align="center" style="background-color: gray;">Petición</td>
+                <td WIDTH="50" align="center" style="border-left: 1px solid black;"></td>
+                <td WIDTH="100" align="center" style="background-color: gray;">Sugerencia</td>
+                <td WIDTH="50" align="center" style="border-left: 1px solid black;"></td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="4" style="font-size: 12px;" align="center">POR MEDIO DEL PRESENTE DOCUMENTO SE ACUSA RECIBO DE LA
+            QUEJA Y/O APELACIÓN. SE DA INICIO AL PROCESO DE QUEJA Y/O APELACIÓN CORRESPONDIENTE A LO ARRIBA MENCIONADO,
+            POR EL CUÁL EL CDA INICIA EL PROCESO DE INVESTIGACIÓN Y RESPUESTA EN LOS TIEMPOS ESTABLECIDOS POR EL
+            ORGANISMO, POR LO CUAL EN LOS PRÓXIMOS DÍAS RECIBIRÁ RESPUESTA OFICIAL DE LA DECISIÓN TOMADA.</td>
+        </tr>
+      </table>
+      <br>
+    </div>
+    <br>

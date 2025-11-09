@@ -1,0 +1,137 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start"><!-- Botón para abrir el menú lateral -->
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Perfiles</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Perfiles</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-grid>
+    <ion-row class="ion-justify-content-center">
+      <ion-col size="12" sizeMd="8" sizeLg="6 ">
+        <ion-card class="cardMaestros">
+          <form [formGroup]="crear">
+
+            <ion-grid class="gridCenter">
+              <ion-row class="seccion-form">
+                <ion-col>
+                  <ion-card-header>
+                    <ion-card-title class="ion-text-center">Crear nuevo perfil</ion-card-title>
+                  </ion-card-header>
+                </ion-col>
+              </ion-row>
+              <ion-row>
+                <ion-col>
+                  <ion-input label="Nuevo Perfil" labelPlacement="floating" formControlName="perfil"
+                    fill="solid"></ion-input>
+                </ion-col>
+              </ion-row>
+
+              <ion-row>
+                <ion-col size="12" sizeMd="6">
+                  <ion-toggle labelPlacement="end" formControlName="administrar"
+                    [enableOnOffLabels]="true">Administrar</ion-toggle>
+                </ion-col>
+                <ion-col size="12" sizeMd="6">
+                  <ion-toggle labelPlacement="end" formControlName="gestionarQuejas"
+                    [enableOnOffLabels]="true">Gestionar Quejas</ion-toggle>
+                </ion-col>
+              </ion-row>
+              <ion-row>
+                <ion-col size="12" sizeMd="6">
+                  <ion-toggle labelPlacement="end" formControlName="asignar"
+                    [enableOnOffLabels]="true">Asignar</ion-toggle>
+                </ion-col>
+                <ion-col size="12" sizeMd="6">
+                  <ion-toggle labelPlacement="end" formControlName="seleccionarCampana"
+                    [enableOnOffLabels]="true">Seleccionar Campaña</ion-toggle>
+                </ion-col>
+              </ion-row>
+              <ion-row>
+                <ion-col size="12" sizeMd="6">
+                  <ion-toggle labelPlacement="end" formControlName="renovaciones"
+                    [enableOnOffLabels]="true">Renovaciones</ion-toggle>
+                </ion-col>
+                <ion-col size="12" sizeMd="6">
+                  <ion-toggle labelPlacement="end" formControlName="gestionar"
+                    [enableOnOffLabels]="true">Gestionar</ion-toggle>
+                </ion-col>
+              </ion-row>
+              <ion-row>
+                <ion-col size="12" sizeMd="6">
+                  <ion-toggle labelPlacement="end" formControlName="enEspera" [enableOnOffLabels]="true">En
+                    Espera</ion-toggle>
+                </ion-col>
+                <ion-col size="12" sizeMd="6">
+                  <ion-toggle labelPlacement="end" formControlName="validarPlaca" [enableOnOffLabels]="true">Validar
+                    Placa</ion-toggle>
+                </ion-col>
+              </ion-row>
+              <ion-row>
+                <ion-col size="12" sizeMd="6">
+                  <ion-toggle labelPlacement="end" formControlName="crearVehiculo" [enableOnOffLabels]="true">Crear
+                    Vehiculo</ion-toggle>
+                </ion-col>
+                <ion-col size="12" sizeMd="6">
+                  <ion-toggle labelPlacement="end" formControlName="Cargues"
+                    [enableOnOffLabels]="true">Cargues</ion-toggle>
+                </ion-col>
+              </ion-row>
+              <!-- <ion-col size="12" sizeMd="6">
+                  <ion-toggle labelPlacement="end" formControlName="cargarGestiones" [enableOnOffLabels]="true">Cargar Gestiones</ion-toggle>
+              </ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col size="12" sizeMd="6">
+                  <ion-toggle labelPlacement="end" formControlName="cargarVehiculos" [enableOnOffLabels]="true">Cargar Vehiculos</ion-toggle>
+              </ion-col>
+              <ion-col size="12" sizeMd="6">
+                  <ion-toggle labelPlacement="end" formControlName="cargarContactos" [enableOnOffLabels]="true">Cargar Contactos</ion-toggle>
+              </ion-col>
+            </ion-row> -->
+              <ion-row>
+                <!-- <ion-col size="12" sizeMd="6">
+                  <ion-toggle labelPlacement="end" formControlName="cambioCampana" [enableOnOffLabels]="true">Cambio Campaña</ion-toggle>
+              </ion-col> -->
+                <ion-col size="12" sizeMd="6">
+                  <ion-toggle labelPlacement="end" formControlName="informes"
+                    [enableOnOffLabels]="true">Informes</ion-toggle>
+                </ion-col>
+                <ion-col size="12" sizeMd="6">
+                  <ion-toggle labelPlacement="end" formControlName="consultas"
+                    [enableOnOffLabels]="true">Consultas</ion-toggle>
+                </ion-col>
+              </ion-row>
+              <ion-row>
+                <ion-col size="12" sizeMd="6">
+                  <ion-toggle labelPlacement="end" formControlName="cambiarClave" [enableOnOffLabels]="true">Cambiar
+                    Clave</ion-toggle>
+                </ion-col>
+              </ion-row>
+
+              <ion-row>
+                <ion-col>
+                  <ion-button id="present-alert" (click)="crearPerfil()" expand="block">Crear</ion-button>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+          </form>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-alert trigger="present-alert" header="Perfil creado con exito" [buttons]="alertButtons"
+    (didDismiss)="setResult($event)"></ion-alert>
+</ion-content>
